@@ -1,7 +1,7 @@
 ## Recommended requirements
 
 * Phone or emulator running Android 2.2 or greater
-* PC running Linux and Python 2.7 - autocompletion of commands and some other features do not work on Windows
+* PC running Linux and Python 2.7 - autocompletion of commands does not work on Windows
 
 ## Getting started
 
