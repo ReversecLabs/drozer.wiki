@@ -10,7 +10,7 @@
 * Start client/mercury.py
 
 * Connecting to mercury server
-    * If you are connected to your phone with USB or you are using the emulator, you will need to forward port 1337 (this can be done using 'adb forward tcp:31415 tcp:31415')
+    * If you are connected to your phone with USB or you are using the emulator, you will need to forward port 31415 (this can be done using 'adb forward tcp:31415 tcp:31415')
     * If you are connecting to your phone over a wireless connection, you will need to get the IP address of the phone
 
 * Type "connect" followed by the appropriate IP address. It will be 127.0.0.1 if you have a directly connected device
