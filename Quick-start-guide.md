@@ -53,6 +53,6 @@
     * Type "list" to get all available modules
     * Type "info ex" and then press the tab key, notice how it completes. In the Mercury client directory, notice the "modules" folder and how this relates to the tab completed items
     * Run the exploit/shell/reverse_shell module and pipe a shell from Android to a remote device (or your PC)
-    * ADVANCED: Look at the various Samsung exploit modules. See how the structure looks and make your own new module to query a content provider
-    * ADVANCED: Look at Commands.java in the server source code and notice how it maps to session.executeCommand("provider", "query", request) executed in the modules on the client
+    * ADVANCED: Look at the various exploit modules. See how the structure looks and make your own new module to perform a useful task
+    * ADVANCED: Look at Commands.java in the server source code and notice how it maps to session.executeCommand("section", "function", request) executed in the modules on the client
     * ADVANCED: Create a new server command in Commands.java by following the structure of the other commands. These should be once-off commands that do not carry their own state
