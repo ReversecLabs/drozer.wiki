@@ -1,0 +1,60 @@
+Client modules can be created by users of the framework. The following is a generalised structure for a module that reads from a content provider:
+
+<pre><code>from merc.lib.modules import Module
+
+class example(Module):
+    """Description: Example module
+Credit: Some Guy - Some Team"""
+
+    def __init__(self, *args, **kwargs):
+        Module.__init__(self, *args, **kwargs)
+        self.path = ["exploit", "pilfer", "example"]
+
+    def execute(self, session, _arg):
+
+        request = {}
+        request['Uri'] = "content://example/test"
+
+        print session.executeCommand("provider", "query", request).getPaddedErrorOrData()</code></pre>
+
+Using the *session.executeCommand()* function inside the python module, it allows the user to interact with and receive results from the server. The following server-side components are available at this time:
+
+core.ping() - returns "pong"
+core.version() - returns Mercury version
+core.fileSize(path) - returns size of file in bytes
+core.fileMD5(path) - returns md5sum of file
+core.download(path) - send the contents of the file
+core.upload(path) - receive a part of a file and append to file found @ path
+core.delete(path) - returns nothing in <data> if file was delete else return <error>
+core.strings(path) - returns a list of readable chars in a file
+core.unzip(path, destination) - places unzipped file in destinationFolder
+debuggable.info(path) - return info on debuggable apps
+activity.info(filter) - returns info on exported activities
+activity.start(args from parseIntentGeneric) - returns success of starting activity
+activity.match(args from parseIntentGeneric) - return the apps that match the given intent
+activity.launchintent(packageName) - returns the intent that can be used to launch the app
+broadcast.info(filter) - returns info on exported broadcast receivers
+broadcast.start(args from parseIntentGeneric) - returns success of sending broadcast
+service.info(filter) - returns info on exported services
+service.start(args from parseIntentGeneric) - returns success of starting service
+service.stop(args from parseIntentGeneric) - returns success of stoping service
+provider.info(filter, permissions) - returns info on content providers
+provider.columns(uri) - returns the columns on a content provider
+provider.query(uri) - returns the query
+provider.read(Uri) - implements openInputStream and reads - returns file contents
+provider.insert(many args parsed by Common.listToContentValues) - returns uri string
+provider.update(many args parsed by Common.listToContentValues) - returns number of affected rows in string
+provider.delete(Uri) - returns number of affected rows in string
+packages.info(filter) - return info on packages
+packages.shareduid(filter) - return packages that share uid's
+packages.attacksurface(packageName) - return attack surface
+packages.path(package) - return path of apk and odex separated by n
+shell.execute(args) - perform shell command and give result
+shell.newMercuryShell() - make a new Shell
+shell.executeMercuryShell() - execute a command on Mercury Shell
+shell.readMercuryShell() - read from the Mercury Shell
+
+This list was generated using the following command as a starting point:
+
+<pre><code>cat Commands.java | grep commandList.add -B 1 | sed -e 's/^[ \t]*//'</code></pre>
+
