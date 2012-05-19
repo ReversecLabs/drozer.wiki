@@ -19,7 +19,7 @@ Credit: Some Guy - Some Team"""
 
 Using the *session.executeCommand()* function inside the python module, it allows the user to interact with and receive results from the server. The following server-side components are available at this time:
 
-core.ping() - returns "pong"
+<pre><code>core.ping() - returns "pong"
 core.version() - returns Mercury version
 core.fileSize(path) - returns size of file in bytes
 core.fileMD5(path) - returns md5sum of file
@@ -45,16 +45,16 @@ provider.read(Uri) - implements openInputStream and reads - returns file content
 provider.insert(many args parsed by Common.listToContentValues) - returns uri string
 provider.update(many args parsed by Common.listToContentValues) - returns number of affected rows in string
 provider.delete(Uri) - returns number of affected rows in string
+provider.finduri(path) - returns a list of uris in the target
 packages.info(filter) - return info on packages
 packages.shareduid(filter) - return packages that share uid's
 packages.attacksurface(packageName) - return attack surface
-packages.path(package) - return path of apk and odex separated by n
+packages.path(package) - return path of apk and odex separated by \n
 shell.execute(args) - perform shell command and give result
 shell.newMercuryShell() - make a new Shell
 shell.executeMercuryShell() - execute a command on Mercury Shell
-shell.readMercuryShell() - read from the Mercury Shell
+shell.readMercuryShell() - read from the Mercury Shell</code></pre>
 
-This list was generated using the following command as a starting point:
+This list was generated using some bash-fu:
 
-<pre><code>cat Commands.java | grep commandList.add -B 1 | sed -e 's/^[ \t]*//'</code></pre>
-
+<pre><code>cat Commands.java | grep commandList.add -B 1 | egrep -v "commandList.add|\-\-" | grep -o [a-z].*</code></pre>
