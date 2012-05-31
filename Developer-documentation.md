@@ -1,5 +1,6 @@
 # Developer documentation
 
-[[Server Commands]] - learn more about the code structure of how commands are handled on the server
+This section contains information that is relevant for people who want to extend the Mercury client or server. The best way to understand Mercury will always be to look at the code, but this should serve as a good starting point.
 
-[[Client Modules]] - create modules in Python that allow you to automate tasks
+* [[Server Commands]] - learn more about the code structure of how commands are handled on the server
+* [[Client Modules]] - create modules in Python that allow you to automate tasks
