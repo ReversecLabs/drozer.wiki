@@ -44,17 +44,17 @@ intent = r.construct(intentcls, "android.provider.Telephony.SECRET_CODE")
 
 Once the object is constructed, the object reference will proxy all methods and attribute requests into the appropriate reflection requests.  As such, the following code snippets are identical:
 
-<pre><code>intent = r.invoke(intent, 'getAction', 'ACTION_VIEW')
+<pre><code>intent = r.invoke(intent, 'getAction', r.getprop(intent, 'ACTION_VIEW'))
 </code></pre>
 
-<pre><code>newintent = intent.getAction('ACTION_VIEW')
+<pre><code>newintent = intent.getAction(intent.ACTION_VIEW)
 </code></pre>
 
 ### Primitives
 
 The reflection code will attempt to convert primitives and strings from their native python into the closest Java equivalent.  However, for some circumstances this will not work.  In those instances, the appropriate ReflectedPrimitive object should be constructed, passing in the current reflection object, as follows:
 
-<pre><code>newintent = intent.putExtra('Letter', ReflectedPrimitive('char', 'c', r))
+<pre><code>newintent = intent.putExtra('Letter', ReflectedPrimitive('char', 'c', reflect = r))
 </code></pre>
 
 ### Arrays
