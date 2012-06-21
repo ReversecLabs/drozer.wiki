@@ -104,4 +104,4 @@ obj.function()
 
 It should be noted that the java apk is always written to the cache directory (so that android has the option of cleaning it up once it's done), and the dex file is also cached locally.  Since these use a fixed filename, it's currently not clear that two separate packages can be loaded by the classloader, since the dex file for the second will likely overwrite the dex file for the first.  It is therefore not recommended to use more than one classloader call per module.
 
-For further information, please see the information.secretcodes example module and associated java file.
+For further information, please see the *information.secretcodes* example module and associated java file.
