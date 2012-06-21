@@ -34,10 +34,10 @@ It also features three additional functions to help make reflecting easier:
 So, for example, to construct an intent object, you could use either of the following code snippets:
 
 <pre><code>intentcls = r.resolve('android.content.Intent')
-intent = r.construct(intentcls, "android.provider.Telephony.SECRET_CODE")
+intent = r.construct(intentcls, 'android.provider.Telephony.SECRET_CODE')
 </code></pre>
 
-<pre><code>intent = r.new('android.content.Intent', "android.provider.Telephony.SECRET_CODE")
+<pre><code>intent = r.new('android.content.Intent', 'android.provider.Telephony.SECRET_CODE')
 </code></pre>
 
 ### Objects
@@ -67,7 +67,7 @@ Exceptions are thrown as python JavaReflectionException objects, with a message 
 
 ## Class Loading
 
-Since reflection requires messages sent to and from the server for ever method call, or field lookup, it can be quite slow and time consuming.  As an alternative, a _classloading_ function has been built into the reflection code.
+Since reflection requires messages sent to and from the server for every method call, or field lookup, it can be quite time consuming, particularly for heavily iterative operations.  As an alternative, a _classloading_ function has been built into the reflection code.  This allows native code to be written, and then run as part of the mercury server dynamically.
 
 ### Creating the Java Code
 
