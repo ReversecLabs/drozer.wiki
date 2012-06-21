@@ -44,7 +44,7 @@ intent = r.construct(intentcls, 'android.provider.Telephony.SECRET_CODE')
 
 Once the object is constructed, the object reference will proxy all methods and attribute requests into the appropriate reflection requests.  As such, the following code snippets are identical:
 
-<pre><code>intent = r.invoke(intent, 'getAction', r.getprop(intent, 'ACTION_VIEW'))
+<pre><code>newintent = r.invoke(intent, 'getAction', r.getprop(intent, 'ACTION_VIEW'))
 </code></pre>
 
 <pre><code>newintent = intent.getAction(intent.ACTION_VIEW)
