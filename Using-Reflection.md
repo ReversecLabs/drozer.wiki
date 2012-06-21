@@ -4,7 +4,7 @@ Mercury now supports reflection, which allows java calls to be made dynamically 
 
 ## Reflection Basics
 
-To get start, construct a Reflection object:
+To get started, construct a Reflection object:
 
 <pre><code>from merc.lib.reflect import Reflect
 
