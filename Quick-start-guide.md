@@ -13,7 +13,7 @@
     * Start client/mercury.py
     * Type "connect" followed by the appropriate IP address. It will be 127.0.0.1 if you have a directly connected device
 
-* There is inline help available within Mercury. Typing 'help <command>' is all you need to know in order to use a command
+* There is inline help available within Mercury. Typing 'help (command)' is all you need to know in order to use a command
 
 ## Cool things to try
 
