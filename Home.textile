@@ -6,5 +6,5 @@ Mercury is a free framework for bug hunters to find vulnerabilities, write proof
 * The easy extensions interface allows users to write custom modules and exploits for Mercury
 * Replace custom applications and scripts that perform single tasks with a framework that provides many tools
 
-For more information and a user guide, please visit "Mercury Site":http://labs.mwrinfosecurity.com/tools/2012/03/16/mercury/.
+For more information and a user guide, please visit the "Mercury Site":http://labs.mwrinfosecurity.com/tools/2012/03/16/mercury/.
 [[Developer documentation]] can be found here.
