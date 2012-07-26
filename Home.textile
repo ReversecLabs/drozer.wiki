@@ -1,5 +1,7 @@
 Mercury is a free framework for bug hunters to find vulnerabilities, write proof-of-concept exploits and play in Android, by "MWR Labs":http://labs.mwrinfosecurity.com.
 
+[[http://labs.mwrinfosecurity.com/assets/242/mercury.png]]
+
 
 * Use dynamic analysis on Android applications and devices for quicker security assessments
 * Share publicly known methods of exploitation on Android and proof-of-concept exploits for applications and devices
