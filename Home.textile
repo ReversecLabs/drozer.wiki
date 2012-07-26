@@ -8,5 +8,5 @@ Mercury is a free framework for bug hunters to find vulnerabilities, write proof
 
 For more information, please visit the "Mercury Site":http://labs.mwrinfosecurity.com/tools/2012/03/16/mercury/.
 
-User guides can be found "here":http://labs.mwrinfosecurity.com/tools/2012/03/16/mercury/documentation/
-Developer documentation can be found "here":https://github.com/mwrlabs/mercury/wiki/Developer-documentation
+*User guides* can be found "here":http://labs.mwrinfosecurity.com/tools/2012/03/16/mercury/documentation/
+*Developer documentation* can be found "here":https://github.com/mwrlabs/mercury/wiki/Developer-documentation
