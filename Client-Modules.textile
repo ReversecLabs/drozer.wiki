@@ -17,44 +17,23 @@ Credit: Some Guy - Some Team"""
 
         print session.executeCommand("provider", "query", request).getPaddedErrorOrData()</code></pre>
 
-Using the *session.executeCommand()* function inside the python module, it allows the user to interact with and receive results from the server. The following server-side components are available at this time:
+Using the *session.executeCommand()* function inside the python module, it allows the user to interact with and receive results from the server. The available server-side components can be found by looking at the *com.mwr.mercury.commands* namespace in the server code. Some examples are given below:
 
-<pre><code>core.ping() - returns "pong"
-core.version() - returns Mercury version
-core.fileSize(path) - returns size of file in bytes
-core.fileMD5(path) - returns md5sum of file
-core.download(path) - send the contents of the file
-core.upload(path) - receive a part of a file and append to file found @ path
-core.delete(path) - returns nothing in <data> if file was delete else return <error>
-core.strings(path) - returns a list of readable chars in a file
-core.unzip(path, destination) - places unzipped file in destinationFolder
-debuggable.info(path) - return info on debuggable apps
-activity.info(filter) - returns info on exported activities
-activity.start(args from parseIntentGeneric) - returns success of starting activity
-activity.match(args from parseIntentGeneric) - return the apps that match the given intent
-activity.launchintent(packageName) - returns the intent that can be used to launch the app
-broadcast.info(filter) - returns info on exported broadcast receivers
-broadcast.start(args from parseIntentGeneric) - returns success of sending broadcast
-service.info(filter) - returns info on exported services
-service.start(args from parseIntentGeneric) - returns success of starting service
-service.stop(args from parseIntentGeneric) - returns success of stoping service
-provider.info(filter, permissions) - returns info on content providers
-provider.columns(uri) - returns the columns on a content provider
-provider.query(uri) - returns the query
-provider.read(Uri) - implements openInputStream and reads - returns file contents
-provider.insert(many args parsed by Common.listToContentValues) - returns uri string
-provider.update(many args parsed by Common.listToContentValues) - returns number of affected rows in string
-provider.delete(Uri) - returns number of affected rows in string
-provider.finduri(path) - returns a list of uris in the target
-packages.info(filter) - return info on packages
-packages.shareduid(filter) - return packages that share uid's
-packages.attacksurface(packageName) - return attack surface
-packages.path(package) - return path of apk and odex separated by \n
-shell.execute(args) - perform shell command and give result
-shell.newMercuryShell() - make a new Shell
-shell.executeMercuryShell() - execute a command on Mercury Shell
-shell.readMercuryShell() - read from the Mercury Shell</code></pre>
+<pre><code>debuggable.info - return info on debuggable apps
+activity.info - returns info on exported activities
+activity.start - returns success of starting activity
+provider.query - returns the result of a query to a content provider 
+provider.finduri - returns a list of URIs found referenced in the target package
+packages.info - return info on packages
+packages.attacksurface - return attack surface of package
+packages.path - return path of apk and odex separated by \n</code></pre>
 
-This list was generated using some bash-fu:
+To upload a file to the device using Mercury, the following code snippet can be used:
 
-<pre><code>cat Commands.java | grep commandList.add -B 1 | egrep -v "commandList.add|\-\-" | grep -o [a-z].*</code></pre>
+<pre><code>print "[*] Uploading file"
+upload = session.uploadFile(localPathToFile, "/data/data/com.mwr.mercury")
+
+if upload.isError():
+    print "[-] Failed: " + upload.error + "\n"
+else:
+    print "[+] Succeeded"</code></pre>
