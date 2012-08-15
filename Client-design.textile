@@ -42,6 +42,44 @@ Example 1 - Performing ...
     except Exception:
         print "Error"</code></pre>
 
-h2. Extending the client
+h2. Extending the client with modules
 
-* [[Client Modules]] - create modules in Python that allow you to automate tasks
+Client modules can be created by users of the framework. The following is a generalised structure for a module that reads from a content provider:
+
+<pre><code>from merc.lib.modules import Module
+
+class example(Module):
+    """Description: Example module
+Credit: Some Guy - Some Team"""
+
+    def __init__(self, *args, **kwargs):
+        Module.__init__(self, *args, **kwargs)
+        self.path = ["exploit", "pilfer", "example"]
+
+    def execute(self, session, _arg):
+
+        request = {}
+        request['Uri'] = "content://example/test"
+
+        print session.executeCommand("provider", "query", request).getPaddedErrorOrData()</code></pre>
+
+Using the *session.executeCommand()* function inside the python module, it allows the user to interact with and receive results from the server. The available server-side components can be found by looking at the *com.mwr.mercury.commands* namespace in the server code. Some examples are given below:
+
+<pre><code>debuggable.info - return info on debuggable apps
+activity.info - returns info on exported activities
+activity.start - returns success of starting activity
+provider.query - returns the result of a query to a content provider 
+provider.finduri - returns a list of URIs found referenced in the target package
+packages.info - return info on packages
+packages.attacksurface - return attack surface of package
+packages.path - return path of apk and odex separated by \n</code></pre>
+
+To upload a file to the device using Mercury, the following code snippet can be used:
+
+<pre><code>print "[*] Uploading file"
+upload = session.uploadFile(localPathToFile, "/data/data/com.mwr.mercury")
+
+if upload.isError():
+    print "[-] Failed: " + upload.error + "\n"
+else:
+    print "[+] Succeeded"</code></pre>
