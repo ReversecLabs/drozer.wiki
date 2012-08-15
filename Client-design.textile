@@ -1,7 +1,47 @@
-The Mercury client was written in Python, conforming to Python 2.7.3 syntax specifications.
+The Mercury client was written in Python, conforming to Python 2.7.3 syntax specifications. The entry point into the client application is _mercury.py_.
+
+h2. CLI design
 
 The look and feel of the command-line interface (CLI) was designed using the Python "CMD":http://docs.python.org/library/cmd.html module.
 
 The parsing of command-line parameters within the CLI is predominantly done using "argparse":http://docs.python.org/dev/library/argparse.html and "shlex":http://docs.python.org/library/shlex.html
+
+A base class named _BaseCmd_ was created in _merc/lib/interface.py_ that allows some default parameters of the CLI to be set. All sections of the code making use of the "CMD":http://docs.python.org/library/cmd.html module should inherit from _BaseCmd_ rather than _cmd.Cmd_ to ensure that the interface works uniformly across the client.
+
+Newly created CLI classes that inherit from _BaseCmd_ can be called using the following code:
+
+<pre><code>subconsole = NewSection(self.session)
+subconsole.cmdloop()</code></pre>
+
+h2. Adding a new command to a CLI section
+
+Creating new commands can be done by adding a new function starting with the word *do* to the appropriate section of a cmd.Cmd derived class e.g. _activity.py_. An example of a basic new function is given below:
+
+<pre><code>def do_newcommand(self, args):
+        """
+Information about the new command
+usage: newcommand [--argument <param>] [--output <file>]
+
+--------------------------------
+Example 1 - Performing ...
+--------------------------------
+...
+        """
+
+    # Define command-line arguments using argparse
+    parser = BaseArgumentParser(prog = 'newcommand', add_help = False)
+    parser.add_argument('--argument', '-f', metavar = '<param>')
+    
+    # Allow command to be outputted to a file
+    parser.setOutputToFileOption()
+
+    try:
+        # Parse arguments
+        splitargs = parser.parse_args(shlex.split(args))
+        print splitargs.argument
+    except Exception:
+        print "Error"</code></pre>
+
+h2. Extending the client
 
 * [[Client Modules]] - create modules in Python that allow you to automate tasks
