@@ -1,6 +1,8 @@
 The Mercury client was written in Python, conforming to Python 2.7.3 syntax specifications. The entry point into the client application is _mercury.py_.
 
-h2. CLI design
+h1. CLI
+
+h2. Design
 
 The look and feel of the command-line interface (CLI) was designed using the Python "CMD":http://docs.python.org/library/cmd.html module.
 
@@ -42,7 +44,9 @@ Example 1 - Performing ...
     except Exception:
         print "Error"</code></pre>
 
-h2. Extending the client with modules
+h1. Extending the client with modules
+
+h2. Client Module Example
 
 Client modules can be created by users of the framework. The following is a generalised structure for a module that reads from a content provider:
 
@@ -63,6 +67,8 @@ Credit: Some Guy - Some Team"""
 
         print session.executeCommand("provider", "query", request).getPaddedErrorOrData()</code></pre>
 
+h2. Invoking server-side commands
+
 Using the *session.executeCommand()* function inside the python module, it allows the user to interact with and receive results from the server. The available server-side components can be found by looking at the *com.mwr.mercury.commands* namespace in the server code. Some examples are given below:
 
 <pre><code>debuggable.info - return info on debuggable apps
@@ -73,6 +79,8 @@ provider.finduri - returns a list of URIs found referenced in the target package
 packages.info - return info on packages
 packages.attacksurface - return attack surface of package
 packages.path - return path of apk and odex separated by \n</code></pre>
+
+h2. Uploading a file
 
 To upload a file to the device using Mercury, the following code snippet can be used:
 
