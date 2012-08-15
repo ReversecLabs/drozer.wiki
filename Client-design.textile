@@ -15,6 +15,10 @@ Newly created CLI classes that inherit from _BaseCmd_ can be called using the fo
 <pre><code>subconsole = NewSection(self.session)
 subconsole.cmdloop()</code></pre>
 
+h2. Autocompletion of commands
+
+Autocompletion of commands is handled by the "CMD":http://docs.python.org/library/cmd.html module but relies on the OS having the "readline":http://docs.python.org/library/readline.html module available. This means that only Unix-based systems will have this feature available.
+
 h1. Extending the client
 
 h2. Adding a new command to a CLI section
