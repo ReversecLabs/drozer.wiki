@@ -1,0 +1,13 @@
+The Mercury Android server/agent was written in Android Java for Android 2.2+ (API level 8). Some features were written in native C for speed optimisations. 
+
+h2. Server commands
+
+New server commands can be added to the Mercury server by adding it to the appropriate section in the *com.mwr.mercury.commands* package.
+
+The splitting to various commands on the server is done from the *handleCommand* function in the *SessionThread* class.
+
+The *handleCommand* function works by using reflection to search inside the *com.mwr.mercury.commands* package, if the section and the command is found, it is executed, otherwise it returns a "Command not found" to the user.
+
+This provides a maintainable way to add or make changes to server commands. For example, to add a new command to a section, the only changes needed is in the class inside **com.mwr.mercury.commands**, no changes are needed in any other part of the server.
+
+* "Using Reflection":https://github.com/mwrlabs/mercury/wiki/Using-Reflection - dynamically run native commands not already present in the server using reflection
