@@ -1,0 +1,7 @@
+The Mercury client was written in Python, conforming to Python 2.7.3 syntax specifications.
+
+The look and feel of the command-line interface (CLI) was designed using the Python "CMD":http://docs.python.org/library/cmd.html module.
+
+The parsing of command-line parameters within the CLI is predominantly done using "argparse":http://docs.python.org/dev/library/argparse.html and "shlex":http://docs.python.org/library/shlex.html
+
+* [[Client Modules]] - create modules in Python that allow you to automate tasks
