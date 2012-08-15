@@ -1,0 +1,5 @@
+Want to extend Mercury by adding extra modules? Or extend the framework? It is really easy! Click the *Fork* button
+
+Make sure that when you are making changes to Mercury in your fork, that you branch *develop*. This branch is the entry point into Mercury and where testing takes place. Once features are working nicely in this branch they are merged into *master*.
+
+When doing pull requests, please always make the destination *develop* as well. No pull requests will be accepted into *master* because this must be stable at all times.
