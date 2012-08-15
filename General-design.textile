@@ -4,6 +4,8 @@ Mercury operates in two parts: the client component which is executed on the use
 
 The Mercury server/agent installed on the Android device only requires a single permission, the INTERNET permission, to be granted. This ensures that the server requires as little privileges as possible when performing its tasks. The INTERNET permission is required so that the application can communicate with the client software using socket connections.
 
+Mercury will continue to rely on as few external requirements as possible for core functionality. Tools like *ADB* and *AAPT* are tempting to use but should be avoided to make Mercury as standalone as possible, and reduce the need to perform tasks on directly connected devices only.
+
 More about the client can be read "here":https://github.com/mwrlabs/mercury/wiki/Client-design
 More about the server/agent can be read "here":https://github.com/mwrlabs/mercury/wiki/Server-design
 More about the communication protocol can be read "here":https://github.com/mwrlabs/mercury/wiki/Communication-Protocol-Design
