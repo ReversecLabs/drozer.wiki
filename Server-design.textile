@@ -15,3 +15,11 @@ h2. Dynamic server code execution using reflection
 Server commands should only be added for features that will be used more than once and can become a reusable command. For all other ad hoc commands that need to be executed from the client, the Reflection interface can be used. It allows the dynamic execution of commands not already present on the server
 
 Read more about it "here":https://github.com/mwrlabs/mercury/wiki/Using-Reflection
+
+h2. Compiling Mercury without Eclipse
+
+Make sure **android** and **ant** are in your path
+<pre><code>cd server
+android update project -p .
+ant clean
+ant debug</code></pre>
