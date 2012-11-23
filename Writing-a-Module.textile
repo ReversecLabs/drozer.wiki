@@ -1,0 +1,255 @@
+A Mercury module is a small piece of Python code, that interacts with the running Android platform through the Agent.
+
+
+h2. Module Structure
+
+A Mercury module is a Python class, than inherits from @mwr.droidhg.modules.Module@. They are stored within a module repository (@<mercury>/mwr/droidhg/modules@ by default).
+
+h3. Metadata
+
+Mercury expects an amount of metadata to be configured for each module. This helps the system to organise the modules, and generate consistant help and usage information.
+
+A module must define:
+
+* @name@ a headline name that describes the module's purpose
+* @description@ a longer description of what the module does
+* @examples@ a few examples of common usage patterns
+* @author@ the name of the module author, or an array of names
+* @date@ the date on which the module was last updated
+* @license@ the license under which this module is released
+* @path@ an array that describes the namespace of the module
+
+See the example module for how this metadata is provided.
+
+h3. Executor
+
+A module must define a single method @execute()@, which is invoked by Mercury when the module is run. This method should perform some action against the Android platform, and write its results to screen.
+
+Mercury modules are stateless. They are instantiated shortly before the @execute()@ method is invoked, and disposed shortly thereafter.
+
+h3. Output Streams
+
+A Mercury module should never use the @print@ keyword, provided by Python. This bypasses the post-processing performed on data being shown on screen, such as applying colours and saving output to file.
+
+Mercury modules should write all display data to either @self.stdout@ or @self.stderr@, by invoking the @write()@ method.
+
+
+h2. An Example Module
+
+As an example, we declare a module @ex.random.getinteger@, which utilises a pseudo-random number generator on the Android device to generate random integers.
+
+```python
+from mwr.droidhg.modules import Module
+
+class GetInteger(Module):
+
+    name = ""
+    description = ""
+    examples = ""
+    author = "Joe Bloggs (@jbloggs)"
+    date = "2012-12-21"
+    license = "MWR Code License"
+    path = ["ex", "random"]
+
+    def execute(self, arguments):
+        random = self.new("java.util.Random")
+        integer = random.nextInt()
+
+        self.stdout.write("int: %d\n" % integer)
+```
+
+h2. Module Repositories
+
+Mercury loads modules from a series of repositories, by default @<mercury>/mwr/droidhg/modules@.
+
+It is recommended that you do not add modules to the default repository, unless you are staging it to make a pull request, because this makes it difficult to upgrade to a newer version of Mercury.
+
+You should, instead, create your own module repository for development and your own plugins. A module repository is simply a Python package, in which you can use a structure of subpackages to organise your modules.
+
+You may create your module repository anywhere on your system. Then add the path to the DROIDHG_MODULE_PATH environment variable, which may contain a comma-separated list of repositories.
+
+
+h2. Using Reflection
+
+The Module @execute()@ method has seamless access to the Dalvik VM on the Android device, through reflection. This allows the module to instantiate and interact with Java objects as if they were available locally.
+
+To instantiate an object, use the @new()@ method:
+
+```python
+my_object = self.new("some.package.MyClass")
+```
+
+You will have a handle for the instantiated object in @my_object@, which you can use like the Java object:
+
+```python
+my_object.some_field                #=> returns the value in some_field
+my_object.aMethod()                 #=> invokes the aMethod() method, and returns the return value
+my_object.aMethod("with arguments") #=> invokes the overloaded version of aMethod() that accepts a String
+                                    #   argument
+```
+
+You may pass arguments to the constructor by appending them to the invocation of @new()@:
+
+```python
+my_object = self.new("some.package.MyClass", "with string")
+```
+
+You can also get a handle on a class to interact with static methods and fields, or to instantiate it manually:
+
+```python
+my_klass = self.klass("some.package.MyClass")
+my_object = self.new(my_klass)
+```
+
+All class and object handles that your module collects are invalidated when the @execute()@ method returns.
+
+h3. Dealing with Returned Types
+
+When a reflected method or property returns a value, Mercury tries to handle it seamlessly as both a reflected and a native type.
+
+h4. Objects
+
+An Object can be used exactly as an object instantiated through reflection: its properties and methods can be accessed and invoked.
+
+h4. Primitives
+
+A primitive will be encapsulated as a @ReflectedPrimitive@ in your module. This _should_ behave exactly as the native type.
+
+However, this feature is not perfect yet. If you have difficulty interacting with the @ReflectedPrimitive@ type, you can access its @_native@ property to get the raw Python datatype.
+
+h4. Arrays
+
+An array will be encapsulated as a @ReflectedArray@. This mirrors the interface of a native Python list, and allows you to iterate through the elements and use indices to access individual elements.
+
+h3. Handling Exceptions
+
+If the executed Java throws an exception, it will be propogated back into your module as a @ReflectionException@ (from the package @mwr.droidhg.reflection@).
+
+If uncaught, the Mercury runtime will intercept this exception, print it to screen and terminate your module's execution.
+
+When developing a module, it helps to pass the @--debug@ option to the console as you launch it, this will give you a full stack trace detailing where the exception was triggered.
+
+h3. Mixins
+
+Mercury provides a number of Mixins that provide easy APIs to commonly used functionality. These are available in the @mwr.droidhg.modules.common@ package:
+
+* [[Assets|Assets Mixin]]
+* [[BusyBox|BusyBox Mixin]]
+* [[FileSystem|FileSystem Mixin]]
+* [[ClassLoader|ClassLoader Mixin]]
+* [[PackageManager|PackageManager Mixin]]
+* [[Provider|Provider Mixin]]
+* [[Strings|Strings Mixin]]
+* [[ZipFile|ZipFile Mixin]]
+
+To use a mixin, your module class must extend it using Python's multiple inheritance:
+
+```python
+from mwr.droidhg.modules import common, Module
+
+class GetInteger(Module, common.ClassLoader, common.PackageManager):
+    pass
+```
+
+
+h2. Advanced Patterns
+
+This section documents some of the more advanced usage of the module API as a series of patterns.
+
+h3. Added Java
+
+*Problem*: Client-side reflection can be slow, especially when dealing with large amounts of data.
+*Solution*: Write a performance-sensitive routine as a snippet of Java code, and load it into the running VM.
+*Example*: @information.native@
+
+The [[ClassLoader|ClassLoader Mixin]] can to upload an apk file from your PC to the agent, and extract a specified class from it. This class can then be instantiated, and otherwise used as a reflected object.
+
+The @information.native@ module, for instance, uses a Java class @Native@:
+
+```java
+class Native {
+    
+    public static String[] findLibraries(ApplicationInfo app) {
+        ...
+    }
+
+}
+```
+
+This is compiled into an apk file, which can be loaded into the Dalvik VM by the class loader:
+
+```python
+def execute(self, arguments):
+    Native = self.loadClass("information/Native.apk", "Native")
+
+    for package in packages:
+        libraries = Native.libraries(package.applicationInfo)
+```
+
+Mercury will cache the apk file on the agent, for performance reasons, but automatically push an updated version should it be available.
+
+h3. Colouring Output
+
+*Problem*: It is hard to identify important information in a monochrome command-line interface.
+*Solution*: Mercury allows colours to be applied to output.
+*Drawback*: Does not work on Windows.
+
+Mercury supports the use of simple tags to indicate where colour should be applied to the output:
+
+```python
+def execute(self, arguments):
+    self.stdout.write("This is [color red]red[/color]!")
+    self.stdout.write("This is [color green]green[/color]!")
+```
+
+Mercury supports the colours: blue; green; purple; red; and yellow.
+
+h3. Command-line Arguments
+
+*Problem*: A useful module will need to accept user input.
+*Solution*: Mercury allows command-line arguments to be defined for a module.
+*Example*: All built-in modules.
+
+Mercury provides each module with an instance of @argparse@ that it can use to provide command-line options for the user.
+
+Mercury will initialise the @argparse@ object, and pass it to the @add_arguments()@ method on a module so the prepare it. Mercury then uses the parser to read user input from the command-line, and passes the resultant dictionary to the @execute()@ method.
+
+```python
+def add_arguments(self, parser):
+    parser.add_argument("-f", "--filter", default=None, help="specify a keyword to filter by")
+
+def execute(self, arguments):
+    self.stdout.write("filtering by %s\n" % (arguments.filter))
+```
+
+h3. Exploit and Scanner
+
+*Problem*: A single platform may have many vulnerabilities. It would be nice to be able to demonstrate each individually, but also scan to test for their presence across the entire collection.
+*Solution*: Mercury allows a special module to be indicated as a @Vulnerability@ test case, so a @VulnerabilityScanner@ can test a group of modules at once.
+*Example*: @exploit.pilfer.oem.samsung.*@ and @scanner.oem.samsung@
+
+A Mercury @Vulnerability@ is a special type of module that does not define an @execute@ method. It defines two methods - one to test for the presence of the vulnerability, and one to exploit it.
+
+```python
+class MyVulnerability(Module, common.Vulnerability):
+
+    path = ["exploit", "example"]
+
+    def isVulnerable(self, arguments):
+        return True
+
+    def exploit(self, arguments):
+        self.stdout.write("Exploited!")
+```
+
+Invoking this module directly will either print the result of running the exploit, or a message indicating that the system is not vulnerable.
+
+A @VulnerabilityScanner@ can be defined that collects all @Vulnerability@ modules from a particular namespace, and performs a vulnerable/not vulnerable check:
+
+```python
+class MyScanner(Module, common.VulnerabilityScanner):
+
+    path = ["scanner", "example"]
+
+    vulnerabilities = "exploit.example."
+```
