@@ -1,11 +1,27 @@
-Mercury operates in two parts: the client component which is executed on the user’s computer and the server/agent which is installed on an Android device or emulator. Communications between the client and server/agent take place using a defined XML structure that works on requests and responses. The following diagram is a high level overview of how the communications work:
+Mercury has two key components:
 
-!http://www.websequencediagrams.com/cgi-bin/cdraw?lz=Q2xpZW50XCAob25cIFBDKS0-U2VydmVyAAsHZGV2aWNlKTogWE1MIFJlcXVlc3QKCgAPFC0-QW5kcm9pZDogUGVyZm9ybXMgYWN0aW9uCgASBwBDGEdldHMgcmVzdWwAQhkAgRYQAIEICHNwb25zZQ&s=modern-blue(Mercury client/server overview pic)!
+* the Agent is a lightweight Android app, that runs on the device or emulator being used for testing; and
+* the Console is a command-line interface, running on your PC which allows you to execute commands against the Dalvik VM running the Agent.
 
-The Mercury server/agent installed on the Android device only requires a single permission, the INTERNET permission, to be granted. This ensures that the server requires as little privileges as possible when performing its tasks. The INTERNET permission is required so that the application can communicate with the client software using socket connections.
+You may also run Mercury in Infrastructure Mode, which requires a Server:
 
-Mercury will continue to rely on as few external requirements as possible for core functionality. Tools like *ADB* and *AAPT* are tempting to use but should be avoided to make Mercury as standalone as possible, and reduce the need to perform tasks on directly connected devices only.
+* the Server provides a central point for consoles and agents to rendezvous, and routes sessions between them.
 
-More about the client can be read "here":https://github.com/mwrlabs/mercury/wiki/Client-design
-More about the server/agent can be read "here":https://github.com/mwrlabs/mercury/wiki/Server-design
-More about the communication protocol can be read "here":https://github.com/mwrlabs/mercury/wiki/Communication-Protocol-Design
+These components use the [[Mercury Protocol|Communication Protocol Design]] to interact with each other.
+
+
+h2. Design Principles
+
+The Mercury agent designed to represent an arbitrary application on the Android device, and as such only requests a single permission: the INTERNET permission. This permission is required because the agent needs to open socket connections to interact with the console or server.
+
+Mercury tries to avoid a dependence on external tools, such as ADB(Android Debug Bridge) and AAPT(Android Asset Packaging Tool), because these will only work with the device connected via USB.
+
+Mercury functionality should be implemented as modules, that make use of the reflection and class loading functionality of the agent to execute their tests. This allows the system to be extended, without requiring the Agent to be updated too frequently.
+
+
+h2. Components
+
+* [[Agent|Server Design]]
+* [[Console|Client Design]]
+* [[Mercury Protocol|Communication Protocol Design]]
+* [[Server]]
