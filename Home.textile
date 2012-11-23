@@ -1,12 +1,30 @@
-Mercury is a free framework for bug hunters to find vulnerabilities, write proof-of-concept exploits and play in Android, by "MWR Labs":http://labs.mwrinfosecurity.com. For more information, please visit the "Mercury Site":http://labs.mwrinfosecurity.com/tools/2012/03/16/mercury/.
+Mercury is an Android Security Assessment Framework that allows bug hunters to find vulnerabilities, write proof-of-concept exploits and play in Android. Mercury was created by "MWR Labs":http://labs.mwrinfosecurity.com.
 
-[[http://labs.mwrinfosecurity.com/assets/242/mercury.png]]
+Mercury is the only framework allowing dynamic analysis of applications running on an Android device, from the context of another application.
+
+This wiki is for developers who wish to write Mercury modules, or extend the Mercury core.
+
+For more information on using Mercury, please visit the "project website":http://labs.mwrinfosecurity.com/tools/2012/03/16/mercury/.
 
 
-* Use dynamic analysis on Android applications and devices for quicker security assessments
-* Share publicly known methods of exploitation on Android and proof-of-concept exploits for applications and devices
-* The easy extensions interface allows users to write custom modules and exploits for Mercury
-* Replace custom applications and scripts that perform single tasks with a framework that provides many tools
+h2. Mercury Developers
 
-*User guides* can be found "here":http://labs.mwrinfosecurity.com/tools/2012/03/16/mercury/documentation/
-*Developer documentation* can be found "here":https://github.com/mwrlabs/mercury/wiki/Developer-documentation
+Mercury is designed to allow new functionality to be added through stand-alone modules. If you want to build new checks, exploits or tools you should start with a module. If what you want to do is simply not possible through the module interface, you may need to extend the core (this is easy too).
+
+These guides explain how the Mercury system works, and how to build extensions:
+
+* [[General Design]]
+** [[Console Design|Client Design]]
+** [[Agent Design]]
+** [[Server Design]]
+* [[Communication Protocol|Communication Protocol Design]]
+* [[Writing a Module]]
+
+Before you get started, please read:
+
+* [[Contributing to Mercury]]
+
+If you have any questions, you can:
+
+* Check out the [[FAQs]]
+* Find us on "Twitter":http://twitter.com/droidhg
