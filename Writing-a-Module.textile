@@ -253,3 +253,34 @@ class MyScanner(Module, common.VulnerabilityScanner):
 
     vulnerabilities = "exploit.example."
 ```
+
+h3. Tab Autocompletion
+
+Mercury offers tab autocompletion for commands and module names, using the "readline library":http://www.gnu.org/software/readline/. Modules are able to provide their own suggestions for tab autocompletion, by overriding the @complete()@ method:
+
+```python
+class MyModule(Module):
+
+    def complete(self, text, line, begidx, endidx):
+        return ['array', 'of', 'suggestions']
+```
+
+This method will be invoked automatically by Mercury, passing in:
+
+* @text@: the string for which completion has been requested;
+* @line@: the entire commandline arguments entered so far;
+* @begidx@: the index of where @text@ starts in @line@; and
+* @endidx@: the index of where @text@ ends in @line@.
+
+For instance, the following example provides filename completion for a module:
+
+```python
+from mwr.droidhg.modules import common, Module
+
+class MyModule(Module)
+
+    def complete(self, text, line, begidx, endidx):
+        return common.path_completion.on_console(text)
+```
+
+A future version will bring an update to this API to make it more user friendly. As such, it is not recommended to use this API at present.
