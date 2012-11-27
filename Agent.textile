@@ -1,11 +1,46 @@
 The Mercury [[Agent]] is an Android application, and is implemented in Java using the "Android SDK":http://developer.android.com/sdk/index.html. The [[Agent]] requires Android API level 8, so is compatible with Android v2.2+.
 
 
-h2. Dynamic server code execution using reflection
+h2. Connecting a Console
 
-Server commands should only be added for features that will be used more than once and can become a reusable command. For all other ad hoc commands that need to be executed from the client, the Reflection interface can be used. It allows the dynamic execution of commands not already present on the server
+The [[Agent]] supports two methods for connecting a [[Console]].
 
-Read more about it "here":https://github.com/mwrlabs/mercury/wiki/Using-Reflection
+h3. Direct Mode
+
+In direct mode, the [[Console]] connects directly to the [[Agent]].
+
+The [[Agent]] opens a ServerSocket, on port 31415 by default, and awaits incoming connections. When a client connects, it creates a new socket for the channel, and passes this to a [[Connection]] (as [[SocketTransport]]).
+
+h3. Infrastructure Mode
+
+In infrastructure mode, the [[Console]] connects to a [[Server]].
+
+The [[Console]] opens a socket, to port 31415 by default, and passes this to a [[Connection]] (as [[SocketTransport]]).
+
+
+h2. Connections
+
+A [[Connection]] is a Java thread that implements the [[Mercury Protocol]] on top of some [[Transport]].
+
+The [[Transport]] provides a general interface to send and receive [[Frame]] objects, as documented in the [[protocol|Mercury Protocol]].
+
+The [[Connection]] receives messages from the [[Transport]] and passes them to a [[SystemMessageHandler]], if they are a @SYSTEM_REQUEST@, or the appropriate [[Session]] if they are a @REFLECTION_REQUEST@.
+
+Either the [[SystemMessageHandler]] or the session's [[ReflectionRequestHandler]] will generate a message in response, which the [[Connection]] will forward back through the [[Transport]] to the [[Console]].
+
+
+h2. Sessions
+
+Once a console has connected, regardless of whether it used direct or infrastructure mode, a [[Session]] is spawned in the [[Agent]]. A [[Session]] has a unique, 256-bit identifier, which must be included in all subsequent messages destined for the [[Session]].
+
+The [[Session]] provides a [[Queue]], which receives all @REFLECTION_REQUEST@ [[Message|Messages]] sent with the [[Session]] identifier. This queue is proactively polled, and all [[Message|Messages]] are passed to an instance of [[ReflectionMessageHandler]], which processes the message, and invokes the required actions.
+
+The [[Session]] also provides an [[ObjectStore]], which the [[Reflector]] can use to stash objects when it is sending the object's identifier to the [[Console]].
+
+
+h2. Reflection
+
+Mercury exposes the underlying Dalvik VM to the [[Console]] by using [[Reflection]]. The [[Console]] can instantiate arbitrary Java classes, and interact with their properties and methods. This allows a module writer to write Java code in their module, using Python syntax.
 
 
 h2. Building the Mercury Agent
