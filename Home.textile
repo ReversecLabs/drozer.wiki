@@ -1,26 +1,33 @@
-Mercury is an Android Security Assessment Framework that allows bug hunters to find vulnerabilities, write proof-of-concept exploits and play in Android. Mercury was created by "MWR Labs":http://labs.mwrinfosecurity.com.
+Mercury is a security assessment framework for the Android. It allows you to dynamically interact with the IPC endpoints exported by an application installed on a device.
 
-Mercury is the only framework allowing dynamic analysis of applications running on an Android device, from the context of another application.
+Mercury is open source software, maintained by MWR InfoSecurity, and can be downloaded from:
 
-This wiki is for developers who wish to write Mercury modules, or extend the Mercury core.
+    "mwr.to/mercury":http://mwr.to/mercury
 
-For more information on using Mercury, please visit the "project website":http://labs.mwrinfosecurity.com/tools/2012/03/16/mercury/.
+Mercury provides similar functionality to a number of static analysis tools, such as aapt, but offers far more flexibility by allowing you to interact with these endpoints from the context of an unprivileged application running on the same device. The Android sandbox is designed to restrict the access of an unprivileged application to other applications, and the underlying device, without requesting appropriate permissions. You will be surprised how much access you actually have...
+
+This wiki site is home to the Developers' Documentation, for those who wish to write Mercury modules or extend the Mercury core.
+
+For more information on using Mercury, please visit the "project website":http://mwr.to/mercury.
 
 
 h2. Mercury Developers
 
 Mercury is designed to allow new functionality to be added through stand-alone modules. If you want to build new checks, exploits or tools you should start with a module. If what you want to do is simply not possible through the module interface, you may need to extend the core (this is easy too).
 
-These guides explain how the Mercury system works, and how to build extensions:
+You'll probably want to read:
 
-* [[General Design]]
-** [[Console Design|Client Design]]
-** [[Agent Design]]
-** [[Server Design]]
-* [[Communication Protocol|Communication Protocol Design]]
 * [[Writing a Module]]
 
-Before you get started, please read:
+We also suggest getting a better understanding of how Mercury works. These guides explain how the Mercury system is architected, and how it works together:
+
+* [[Mercury Architecture]]
+** [[Agent]]
+** [[Console]]
+** [[Server]]
+* [[Mercury Protocol]]
+
+Before you contribute, please read:
 
 * [[Contributing to Mercury]]
 

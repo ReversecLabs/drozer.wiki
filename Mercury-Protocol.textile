@@ -1,10 +1,11 @@
-The Mercury system consists of 2 components, the Console and the Agent, with an optional Server between them. The communication between these components takes place over a TCP connection, currently unencrypted.
+The Mercury system consists of 2 components, the [[Console]] and the [[Agent]], with an optional Server between them. The communication between these components takes place over a TCP connection, currently unencrypted.
 
-The protocol is built on top of the Google "Protocol Buffers":http://code.google.com/p/protobuf/ library.
+These components interact with each other using a binary protocol, built using the Google "Protocol Buffers":http://code.google.com/p/protobuf/ library.
+
 
 h2. Protocol Buffers
 
-The Mercury protobuf definition is maintained in the mercury-common repository.
+The Mercury protobuf definition is maintained in the @mercury-common@ repository.
 
 It defines a single format to be transferred on the wire of @Message@, which can be specialised into one of four message types:
 

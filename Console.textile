@@ -1,0 +1,28 @@
+The Mercury [[Console]] is a command-line application, that connects to an [[Agent]] or a [[Server]]. It is written in Python, conforming to Python 2.7.3 syntax, because a dynamic language gives us the most flexibility for adding new functionality on-the-fly.
+
+
+h2. Command-line Interface
+
+The [[Console]] is implemented using the Python "cmd":http://docs.python.org/library/cmd.html module. This provides a basic command-line environment, with readline support.
+
+The [[Console]] reads commands a line at a time. It parses the command using "shlex":http://docs.python.org/library/shlex.html, and reads any command-line parameters using the "argparse":http://docs.python.org/dev/library/argparse.html module.
+
+Mercury uses a subclass of @cmd.Cmd@, which implements several advanced features such as output stream redirection and Bash-style special variables.
+
+
+h2. Running in Development Mode
+
+The Mercury [[Console]] and [[Server]] are distributed as a single repository. A number of scripts are run to combine this repository with a release of the [[Agent]], and transform the resultant objects into a release package.
+
+In order to use the development package, you must set a number of environment variables:
+
+* add @/path/to/mercury/bin@ to @PATH@; and
+* add @/path/to/mercury/src@ to @PYTHONPATH@.
+
+You should now be able to invoke Mercury by running @mercury console@.
+
+h3. Building Java Libraries
+
+Some modules push custom Java libraries to the [[Agent]]. These are implemented as @.java@ source files, within the module repository. A @Makefile@ is provided that compiles and dexes these to create a @.apk@ file, that can be pushed to the device.
+
+To build these files, execute the @apks@ target.

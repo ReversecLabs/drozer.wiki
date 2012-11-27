@@ -1,0 +1,33 @@
+The Mercury [[Agent]] is an Android application, and is implemented in Java using the "Android SDK":http://developer.android.com/sdk/index.html. The [[Agent]] requires Android API level 8, so is compatible with Android v2.2+.
+
+
+h2. Dynamic server code execution using reflection
+
+Server commands should only be added for features that will be used more than once and can become a reusable command. For all other ad hoc commands that need to be executed from the client, the Reflection interface can be used. It allows the dynamic execution of commands not already present on the server
+
+Read more about it "here":https://github.com/mwrlabs/mercury/wiki/Using-Reflection
+
+
+h2. Building the Mercury Agent
+
+The Mercury Agent can be compiled with Eclipse IDE, or using ant.
+
+h3. Using Eclipse IDE
+
+The Mercury [[Agent]] includes an "Eclipse IDE":http://www.eclipse.org/ project.
+
+The build with Eclipse, you will need the "Eclipse ADT plugin":http://developer.android.com/sdk/index.html, and the Google protocol buffer compiler (@protoc@) in your path.
+
+h3. Without an IDE
+
+The Mercury [[Agent]] includes a @build.xml@ file, which can be read by @ant@.
+
+To use @ant@, ensure that @android@, @ant@ and the Google protocol buffer compiler (@protoc@) are in your path. Then run:
+
+```bash
+android update project -p .
+ant clean
+ant debug
+```
+
+This will emit a @.apk@ file in the @bin/@ directory.
