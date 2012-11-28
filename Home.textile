@@ -15,6 +15,18 @@ h2. Mercury Developers
 
 Mercury is designed to allow new functionality to be added through stand-alone modules. If you want to build new checks, exploits or tools you should start with a module. If what you want to do is simply not possible through the module interface, you may need to extend the core (this is easy too).
 
+The source code for Mercury is distributed in a number of Github projects:
+
+* *"mercury":https://github.com/mwrlabs/mercury*: contains the Console and Server;
+* *"mercury-agent":https://github.com/mwrlabs/mercury-agent*: contains the Android Agent; and
+* *"mercury-common":https://github.com/mwrlabs/mercury-common*: contains components that are shared between the Agent and Console.
+
+The *mercury-common* module is included in the other repositories as a "Git Submodule":http://git-scm.com/book/en/Git-Tools-Submodules. After cloning for the first time, you will need to run the following command to fetch the additional source:
+
+```bash
+git submodule init && git submodule update
+```
+
 You'll probably want to read:
 
 * [[Writing a Module]]

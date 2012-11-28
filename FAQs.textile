@@ -3,12 +3,10 @@ This page collects and answers common questions about Mercury.
 
 h2. Using Mercury
 
-h3. What is the difference between Direct and Infrastructure Mode?
+h3. Isn't Mercury just a backdoor?
+
+Yes. We suggest you take care if you install Mercury on your phone, or other Android device. Make sure that you disable any active connectors when you are finished testing.
 
 h3. Feature X doesn't work, or I have a cool idea for Y!
 
 That's not a question... But we want to fix any problems you have, and implement your cool feature ideas. You can get in touch with us through Github (click the 'Issues' link) or Twitter (we are "@droidhg":http://twitter.com/droidhg).
-
-h2. Developing Modules
-
-h2. Extending the Core
