@@ -3,7 +3,7 @@ Mercury is a distributed system. It has two key components:
 * the [[Agent]]: a lightweight Android app, that runs on the device or emulator being used for testing; and
 * the [[Console]]: a command-line interface, running on your PC, which allows you to interact with the Dalvik VM through the Agent.
 
-Mercury supports "exploit" or "infrastructure" mode, which allows the communication to traverse firewalls and NAT. This mode requires a Server:
+Since Version 2.0, Mercury supports Infrastructure Mode, in which the Agent establishes a connection outwards to traverse firewalls and NAT. This allows more realistic attack scenarios to be created. This mode requires a Server:
 
 * the [[Server]]: provides a central point where consoles and agents can rendezvous, and routes sessions between them.
 
