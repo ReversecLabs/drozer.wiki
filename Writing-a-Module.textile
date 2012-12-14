@@ -7,7 +7,7 @@ A Mercury module is a Python class, than inherits from @mwr.droidhg.modules.Modu
 
 h3. Metadata
 
-Mercury expects an amount of metadata to be configured for each module. This helps the system to organise the modules, and generate consistant help and usage information.
+Mercury expects an amount of metadata to be configured for each module. This helps the system to organise the modules, and generate consistent help and usage information.
 
 A module must define:
 
@@ -64,7 +64,7 @@ Mercury loads modules from a series of repositories, by default @<mercury>/mwr/d
 
 It is recommended that you do not add modules to the default repository, unless you are staging it to make a pull request, because this makes it difficult to upgrade to a newer version of Mercury.
 
-You should, instead, create your own module repository for development and your own plugins. A module repository is simply a Python package, in which you can use a structure of subpackages to organise your modules.
+You should, instead, create your own module repository for development and your own plugins. A module repository is a Python package (a folder containing an @__init__.py@ file), in which you can use a structure of subpackages to organise your modules.
 
 You may create your module repository anywhere on your system. Then add the path to the DROIDHG_MODULE_PATH environment variable, which may contain a comma-separated list of repositories.
 
@@ -162,7 +162,7 @@ h3. Added Java
 *Solution*: Write a performance-sensitive routine as a snippet of Java code, and load it into the running VM.
 *Example*: @information.native@
 
-The [[ClassLoader|ClassLoader Mixin]] can to upload an apk file from your PC to the agent, and extract a specified class from it. This class can then be instantiated, and otherwise used as a reflected object.
+The [[ClassLoader|ClassLoader Mixin]] can upload an apk file from your PC to the agent, and extract a specified class from it. This class can then be instantiated, and otherwise used as a reflected object.
 
 The @information.native@ module, for instance, uses a Java class @Native@:
 
@@ -176,7 +176,7 @@ class Native {
 }
 ```
 
-This is compiled into an apk file, which can be loaded into the Dalvik VM by the class loader:
+This must be compiled into an apk file, which can be loaded into the Dalvik VM by the class loader:
 
 ```python
 def execute(self, arguments):
@@ -185,6 +185,8 @@ def execute(self, arguments):
     for package in packages:
         libraries = Native.libraries(package.applicationInfo)
 ```
+
+The current version of Mercury offers a Makefile with an @apks@ target that will build all Java sources into Android packages. A future version will automatically perform this conversion for you at runtime.
 
 Mercury will cache the apk file on the agent, for performance reasons, but automatically push an updated version should it be available.
 
@@ -242,6 +244,10 @@ class MyVulnerability(Module, common.Vulnerability):
         self.stdout.write("Exploited!")
 ```
 
+The @isVulnerable()@ method performs some check to test for the presence of a vulnerability, for instance checking the Android version, or attempting to read from a particular content uri.
+
+The @exploit()@ method performs a proof-of-concept exploit, and prints some results to @stdout@.
+
 Invoking this module directly will either print the result of running the exploit, or a message indicating that the system is not vulnerable.
 
 A @VulnerabilityScanner@ can be defined that collects all @Vulnerability@ modules from a particular namespace, and performs a vulnerable/not vulnerable check:
@@ -283,4 +289,4 @@ class MyModule(Module)
         return common.path_completion.on_console(text)
 ```
 
-A future version will bring an update to this API to make it more user friendly. As such, it is not recommended to use this API at present.
+A future version will update the auto-completion API to make it easier to use, and more robust. It is not recommended to implement a @complete()@ method in your modules.
