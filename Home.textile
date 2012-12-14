@@ -45,5 +45,4 @@ Before you contribute, please read:
 
 If you have any questions, you can:
 
-* Check out the [[FAQs]]
 * Find us on "Twitter":http://twitter.com/droidhg
