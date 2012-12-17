@@ -9,7 +9,7 @@ If you want to run Mercury from Github, there are a few things environment varia
 * add to your PYTHONPATH `/path/to/mercury/src` and `/path/to/mercury/test`
 * set SDK to `/path/to/android-sdk-linux/platforms/android-16/android.jar`
 
-You will also need @javac@ and @dx@ available on your path.
+You will also need `javac` and `dx` available on your path.
 
 
 Starting Mercury
