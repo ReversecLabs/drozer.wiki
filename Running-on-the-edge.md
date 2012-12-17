@@ -19,6 +19,7 @@ Once you have set up your environment, you should be able to start Mercury using
 
     mercury console connect
 
+*Note*: the behaviour is undefined if you have Mercury installed on your system from a distribution. You may want to adjust your `PYTHONPATH` to exclude installed Mercury or use [virtualenv](http://www.virtualenv.org/en/latest/) to create an isolated environment.
 
 Building APKs
 ---
