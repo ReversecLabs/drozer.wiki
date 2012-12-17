@@ -1,6 +1,7 @@
 If you want to write Mercury modules, you may want the latest code. We work on the *develop* branch on Github, which is often newer than the most recent release.
 
-h2. Preparation
+Preparation
+---
 
 If you want to run Mercury from Github, there are a few things environment variables will have to set up first:
 
@@ -11,17 +12,19 @@ If you want to run Mercury from Github, there are a few things environment varia
 You will also need @javac@ and @dx@ available on your path.
 
 
-h2. Starting Mercury
+Starting Mercury
+---
 
 Once you have set up your environment, you should be able to start Mercury using the normal command:
 
     mercury console connect
 
 
-h2. Building APKs
+Building APKs
+---
 
 Some Mercury commands deliver an APK file to the Agent. These are built from the various Java source files in the @src/mwr/droidhg/modules/@ tree.
 
 A Makefile is provided to automate building of these sources. To invoke it, run the @apks@ target:
 
-   make apks
+    make apks
