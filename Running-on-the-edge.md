@@ -23,7 +23,7 @@ Once you have set up your environment, you should be able to start Mercury using
 Building APKs
 ---
 
-Some Mercury commands deliver an APK file to the Agent. These are built from the various Java source files in the @src/mwr/droidhg/modules/@ tree.
+Some Mercury commands deliver an APK file to the Agent. These are built from the various Java source files in the `src/mwr/droidhg/modules/` tree.
 
 A Makefile is provided to automate building of these sources. To invoke it, run the @apks@ target:
 
