@@ -29,6 +29,7 @@ git submodule init && git submodule update
 
 You'll probably want to read:
 
+* [[Running on the Edge]]
 * [[Writing a Module]]
 
 We also suggest getting a better understanding of how Mercury works. These guides explain how the Mercury system is architected, and how it works together:
