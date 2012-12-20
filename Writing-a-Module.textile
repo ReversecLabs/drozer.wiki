@@ -101,6 +101,20 @@ my_klass = self.klass("some.package.MyClass")
 my_object = self.new(my_klass)
 ```
 
+If you want to instantiate a static class, you must use its fully-qualified Java name. For instance, consider the following:
+
+```java
+package com.myapp.somepackage
+
+class MyClass {
+
+  public static class MyOtherClass { }
+
+}
+```
+
+You must use @com.my.app.somepackage.MyClass$MyOtherClass@ to resolve the static class.
+
 All class and object handles that your module collects are invalidated when the @execute()@ method returns.
 
 h3. Dealing with Returned Types
