@@ -3,13 +3,23 @@ If you want to write Mercury modules, you may want the latest code. We work on t
 Preparation
 ---
 
-If you want to run Mercury from Github, there are a few things that you will have to set up first. Set the following environment variables:
+If you want to run Mercury from Github, there are a few things that you will have to set up first. In addition to the normal requirements for Mercury, you will need to install:
+
+* GNU Make;
+* the Android SDK (available [here](http://developer.android.com/sdk/index.html)); and
+* the Android NDK (available [here](http://developer.android.com/tools/sdk/ndk/index.html)).
+
+You should also set the following environment variables:
 
 * add to your PATH `/path/to/mercury/bin`
 * add to your PYTHONPATH `/path/to/mercury/src` and `/path/to/mercury/test`
 * set SDK to `/path/to/android-sdk-linux/platforms/android-16/android.jar`
 
 You will also need `javac` and `dx` available on your path. `dx` can be found under platform-tools/ in the Android SDK.
+
+### Java Version
+
+To compile Java sources for Android, you will need jdk6 installed and configured as the default version for `javac`. If you use jdk7, the generated class files will not be compatible with the Android `dx` tool.
 
 
 Starting Mercury
