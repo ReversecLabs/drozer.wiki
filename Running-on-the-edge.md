@@ -41,3 +41,15 @@ A Makefile is provided to automate building of these sources. To invoke it, run 
     make apks
 
 This should be run every time you make a change to a Java file or if you have just started using the development version and these APK files have not yet been generated.
+
+
+Building Native Libraries
+---
+
+Some Mercury commands use a small piece of Native code, to get lower level access to the underlying system than Java allows. These are typically provided with a C/C++ implementation in the `src/mwr/droidhg/modules/` tree.
+
+A Makefile is provided to automate building of these sources. To invoke it, run the `native-libraries` target from the Mercury root directory:
+
+    make native-libraries
+
+This should be run every time you make a change to a native file or if you have just started using the development version and these native sources have not yet been compiled.
