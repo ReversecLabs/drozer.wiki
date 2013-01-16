@@ -8,12 +8,14 @@ Mercury provides similar functionality to a number of static analysis tools, suc
 
 This wiki site is home to the Developers' Documentation, for those who wish to write Mercury modules or extend the Mercury core.
 
+This wiki also includes the [[Compatibility Matrix]] that shows which versions of Mercury are compatible with the various versions of the Mercury Agent.
+
 For more information on using Mercury, please visit the "project website":http://mwr.to/mercury.
 
 
 h2. Mercury Developers
 
-Mercury is designed to allow new functionality to be added through stand-alone modules. If you want to build new checks, exploits or tools you should start with a module. If what you want to do is simply not possible through the module interface, you may need to extend the core (this is easy too).
+Mercury is designed to allow new functionality to be added through stand-alone modules. If you want to build new checks, exploits or tools you should start with a module. If what you want to do is simply not possible through the module interface, you may need to extend the core.
 
 The source code for Mercury is distributed in a number of Github projects:
 
