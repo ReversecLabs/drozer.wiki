@@ -22,6 +22,40 @@ You will also need `javac` and `dx` available on your path. `dx` can be found un
 To compile Java sources for Android, you will need jdk6 installed and configured as the default version for `javac`. If you use jdk7, the generated class files will not be compatible with the Android `dx` tool.
 
 
+Getting the Code
+---
+
+Mercury is made up from a few repositories on Github.
+
+# Mercury Server and Console
+
+To run the Mercury Server and Console, you only need the _mercury_ repository:
+
+```bash
+git clone https://github.com/mwrlabs/mercury
+
+cd mercury && git submodule init && git submodule update
+```
+
+# Mercury Agent
+
+To build the Mercury Agent from source you need a few repositories:
+
+```bash
+git clone https://github.com/mwrlabs/mercury-agent
+git clone https://github.com/mwrlabs/cinnibar
+git clone https://github.com/mwrlabs/mwr-android
+git clone https://github.com/mwrlabs/mwr-tls
+
+cd mercury-agent && git submodule init && git submodule update
+```
+
+You can import these projects into the Eclipse IDE (take care not to change the folder names), or use the [ant](http://ant.apache.org/) build system to compile the APK file:
+
+```bash
+ant debug
+```
+
 Starting Mercury
 ---
 
