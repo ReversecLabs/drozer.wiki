@@ -27,7 +27,7 @@ Getting the Code
 
 Mercury is made up from a few repositories on Github.
 
-# Mercury Server and Console
+### Mercury Server and Console
 
 To run the Mercury Server and Console, you only need the _mercury_ repository:
 
@@ -37,7 +37,7 @@ git clone https://github.com/mwrlabs/mercury
 cd mercury && git submodule init && git submodule update
 ```
 
-# Mercury Agent
+### Mercury Agent
 
 To build the Mercury Agent from source you need a few repositories:
 
