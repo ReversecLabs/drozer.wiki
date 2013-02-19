@@ -47,7 +47,7 @@ git clone https://github.com/mwrlabs/cinnibar
 git clone https://github.com/mwrlabs/mwr-android
 git clone https://github.com/mwrlabs/mwr-tls
 
-cd mercury-agent && git submodule init && git submodule update
+cd cinnibar && git submodule init && git submodule update
 ```
 
 You can import these projects into the Eclipse IDE (take care not to change the folder names), or use the [ant](http://ant.apache.org/) build system to compile the APK file:
