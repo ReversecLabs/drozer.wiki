@@ -74,3 +74,4 @@ h2. Modules API
 * [[Using Reflection]]
 * [[Using Mixins]]
 * [[Advanced Patterns]]
+* [[Formulating Intents]]
