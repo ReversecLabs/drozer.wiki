@@ -13,7 +13,7 @@ However, Mercury provides a simple API to reduce the amount of code required:
 ```python
 from mwr.droidhg import android
 
-intent = android.intent(action="android.intent.action.ACTION_VIEW")
+intent = android.Intent(action="android.intent.action.ACTION_VIEW")
 
 self.getContext().startActivity(intent.buildIn(self))
 ```
