@@ -1,4 +1,4 @@
-The Mercury [[Agent]] is an Android application, and is implemented in Java using the "Android SDK":http://developer.android.com/sdk/index.html. The [[Agent]] requires Android API level 8, so is compatible with Android v2.2+.
+The Mercury [[Agent]] is an Android application, and is implemented in Java using the "Android SDK":http://developer.android.com/sdk/index.html. The [[Agent]] requires Android API level 7, so is compatible with Android v2.1+.
 
 
 h2. Connecting a Console
