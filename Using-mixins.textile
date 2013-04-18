@@ -2,11 +2,16 @@ Mercury provides a number of Mixins that provide easy APIs to access commonly us
 
 * [[Assets|Assets Mixin]]
 * [[BusyBox|BusyBox Mixin]]
-* [[FileSystem|FileSystem Mixin]]
 * [[ClassLoader|ClassLoader Mixin]]
+* [[FileSystem|FileSystem Mixin]]
+* [[Filters|Filters Mixin]]
 * [[PackageManager|PackageManager Mixin]]
 * [[Provider|Provider Mixin]]
+* [[ServiceBinding|ServiceBinding Mixin]]
+* [[Shell|Shell Mixin]]
 * [[Strings|Strings Mixin]]
+* [[SuperUser|SuperUser Mixin]]
+* [[TableFormatter|TableFormatter Mixin]]
 * [[ZipFile|ZipFile Mixin]]
 
 To use a mixin, your module class must extend it using Python's multiple inheritance:
