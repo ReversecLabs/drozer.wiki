@@ -36,7 +36,7 @@
       <td align="center">&nbsp;</td>
       <td align="center">X</td>
       <td align="center">X<sup>1</sup></td>
-      <td align="center">&nbsp;</td>
+      <td align="center">X<sup>1</sup></td>
     </tr>
     <tr>
       <th scope="row" align="right">2.1.0</th>
@@ -44,14 +44,14 @@
       <td align="center">&nbsp;</td>
       <td align="center">X<sup>1</sup></td>
       <td align="center">X</td>
-      <td align="center">&nbsp;</td>
+      <td align="center">X</td>
     </tr>
     <tr>
       <th scope="row" align="right">2.2.0</th>
       <td align="center">&nbsp;</td>
       <td align="center">&nbsp;</td>
-      <td align="center">X<sup>1</sup></td>
-      <td align="center">X</td>
+      <td align="center">X<sup>1, 2</sup></td>
+      <td align="center">X<sup>2</sup></td>
       <td align="center">X</td>
     </tr>
   </tbody>
@@ -61,4 +61,5 @@
 
 <ol style="font-size: smallest">
   <li>Partial Support: this configuration will not support the SSL or password protection features introduced in Mercury v2.1.0.</li>
+  <li>Partial Support: this configuration will not support the verification of additional libraries uploaded to the Agent during your session.</li>
 </ol>
