@@ -3,7 +3,7 @@ It is possible to build an Intent directly with reflection:
 ```python
 intent = self.new("android.content.Intent")
 
-intent.setAction("android.intent.action.ACTION_VIEW")
+intent.setAction("android.intent.action.VIEW")
 
 self.getContext().startActivity(intent)
 ```
@@ -13,7 +13,7 @@ However, Mercury provides a simple API to reduce the amount of code required:
 ```python
 from mwr.droidhg import android
 
-intent = android.Intent(action="android.intent.action.ACTION_VIEW")
+intent = android.Intent(action="android.intent.action.VIEW")
 
 self.getContext().startActivity(intent.buildIn(self))
 ```
