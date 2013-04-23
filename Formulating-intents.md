@@ -59,7 +59,7 @@ intent.extras.append(("integer", "myint", "42"))
 intent.extras.append(("double", "mydouble", "3.14"))
 ```
 
-### Additional examples
+### Additional Examples
 
 Initiate a phone call:
 ```python
