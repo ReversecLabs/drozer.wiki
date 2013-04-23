@@ -63,6 +63,8 @@ intent.extras.append(("double", "mydouble", "3.14"))
 
 Initiate a phone call:
 ```python
+from mwr.droidhg import android
+
 intent = android.Intent(action="android.intent.action.CALL", data_uri="tel:+271234567", flags=["ACTIVITY_NEW_TASK"])
 self.getContext().startActivity(intent.buildIn(self))
 ```
