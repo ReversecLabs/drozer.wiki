@@ -1,26 +1,26 @@
-Mercury is a security assessment framework for the Android. It allows you to dynamically interact with the IPC endpoints exported by an application installed on a device.
+drozer (formerly Mercury) is the leading security testing framework for Android.
 
-Mercury is open source software, maintained by MWR InfoSecurity, and can be downloaded from:
+drozer allows you to search for security vulnerabilities in apps and devices by assuming the role of an app and interacting with the Dalvik VM, other apps' IPC endpoints and the underlying OS.
 
-    "mwr.to/mercury":http://mwr.to/mercury
+drozer provides tools to help you use, share and understand public Android exploits. It helps you to deploy a drozer Agent to a device through exploitation or social engineering. Using weasel (MWR's advanced exploitation payload) drozer is able to maximise the permissions available to it by installing a full agent, injecting a limited agent into a running process, or connecting a reverse shell to act as a Remote Access Tool (RAT).
 
-Mercury provides similar functionality to a number of static analysis tools, such as aapt, but offers far more flexibility by allowing you to interact with these endpoints from the context of an unprivileged application running on the same device. The Android sandbox is designed to restrict the access of an unprivileged application to other applications, and the underlying device, without requesting appropriate permissions. You will be surprised how much access you actually have...
+drozer is open source software, maintained by MWR InfoSecurity, and can be downloaded from:
 
-This wiki site is home to the Developers' Documentation, for those who wish to write Mercury modules or extend the Mercury core.
+mwr.to/drozer
 
-This wiki also includes the [[Compatibility Matrix]] that shows which versions of Mercury are compatible with the various versions of the Mercury Agent.
+This wiki site is home to the Developers' Documentation, for those who wish to write drozer modules or extend the drozer core. User documentation for drozer is available at on the "MWR Labs":http://labs.mwrinfosecurity.com/tools/drozer/documentation/ website.
 
-For more information on using Mercury, please visit the "project website":http://mwr.to/mercury.
+This wiki also includes the [[Compatibility Matrix]] that shows which versions of drozer are compatible with the various versions of the drozer Agent.
 
 
-h2. Mercury Developers
+h2. drozer Developers
 
-Mercury is designed to allow new functionality to be added through stand-alone modules. If you want to build new checks, exploits or tools you should start with a module. If what you want to do is simply not possible through the module interface, you may need to extend the core.
+drozer is designed to allow new functionality to be added through stand-alone modules. If you want to build new checks, exploits or tools you should start with a module. If what you want to do is simply not possible through the module interface, you may need to extend the core.
 
-The source code for Mercury is distributed in a number of Github projects:
+The source code for drozer is distributed in a number of Github projects:
 
-* *"mercury":https://github.com/mwrlabs/mercury*: contains the Console and Server;
-* *"mercury-agent":https://github.com/mwrlabs/mercury-agent*: contains the Android Agent; and
+* *"drozer":https://github.com/mwrlabs/drozer*: contains the Console and Server;
+* *"drozer-agent":https://github.com/mwrlabs/drozer-agent*: contains the Android Agent; and
 * *"mercury-common":https://github.com/mwrlabs/mercury-common*: contains components that are shared between the Agent and Console.
 
 The *mercury-common* module is included in the other repositories as a "Git Submodule":http://git-scm.com/book/en/Git-Tools-Submodules. After cloning for the first time, you will need to run the following command to fetch the additional source:
@@ -34,7 +34,7 @@ You'll probably want to read:
 * [[Running on the Edge]]
 * [[Writing a Module]]
 
-We also suggest getting a better understanding of how Mercury works. These guides explain how the Mercury system is architected, and how it works together:
+We also suggest getting a better understanding of how drozer works. These guides explain how the Mercury system is architected, and how it works together:
 
 * [[Mercury Architecture]]
 ** [[Agent]]
@@ -48,4 +48,4 @@ Before you contribute, please read:
 
 If you have any questions, you can:
 
-* Find us on "Twitter":http://twitter.com/droidhg
+* Find us on "Twitter":http://twitter.com/mwrdrozer
