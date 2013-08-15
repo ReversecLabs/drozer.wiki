@@ -15,3 +15,12 @@ java = C:\path\to\java.exe
 ```
 
 Restart your drozer console, and you are ready to go.
+
+
+# Installation
+
+### My anti-virus detects and removes part of drozer.
+
+Yes. Some AV products detect one of the vulnerabilities we use in drozer's exploitation tools as `exploit:js/webdoid.b`.
+
+If you don't want to use the `drozer exploit build` command, you can ignore this. The rest of drozer will work perfectly without it. If you do want to be able to run exploits, you should exclude `C:\drozer` from your AV and restore any quarantined files.
