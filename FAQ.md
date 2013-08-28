@@ -39,6 +39,12 @@ To fix it, enable execution:
 chmod +x /usr/local/lib/python2.7/dist-packages/drozer-2.3.0-py2.7.egg/drozer/lib/aapt
 ```
 
+If the problem still persists, it may be a 64-bit issue. Typically, you need to install `ia32-libs` before `aapt` will work:
+
+```bash
+apt-get install ia32-libs
+```
+
 
 # Installation
 
