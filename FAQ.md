@@ -17,6 +17,29 @@ java = C:\path\to\java.exe
 Restart your drozer console, and you are ready to go.
 
 
+### drozer cannot execute 'aapt' when running `drozer agent build`
+
+If you have installed drozer using the Python egg file, you make receive errors such as:
+
+```
+Exception in thread "main" brut.androlib.AndrolibException: brut.androlib.AndrolibException: brut.common.BrutException: could not exec command: [/usr/local/lib/python2.7/dist-packages/drozer-2.3.0-py2.7.egg/drozer/lib/aapt, p, --min-sdk-version, 7, --target-sdk-version, 17, -F, /tmp/APKTOOL8165451655750050145.tmp, -0, arsc, -I, /home/tuser/apktool/framework/1.apk, -S, /tmp/tmp_W1pvR/agent/res, -M, /tmp/tmp_W1pvR/agent/AndroidManifest.xml]
+```
+
+or:
+
+```
+Caused by: java.io.IOException: Cannot run program "/usr/local/lib/python2.7/dist-packages/drozer-2.3.0-py2.7.egg/drozer/lib/aapt": error=13, Permission denied
+```
+
+This is caused by a problem in Python setuptools, which does not persist the executable flag for aapt.
+
+To fix it, enable execution:
+
+```bash
+chmod +x /usr/local/lib/python2.7/dist-packages/drozer-2.3.0-py2.7.egg/drozer/lib/aapt
+```
+
+
 # Installation
 
 ### My anti-virus detects and removes part of drozer.
