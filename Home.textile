@@ -1,4 +1,4 @@
-drozer (formerly Mercury) is the leading security testing framework for Android.
+drozer is the leading security testing framework for Android.
 
 drozer allows you to search for security vulnerabilities in apps and devices by assuming the role of an app and interacting with the Dalvik VM, other apps' IPC endpoints and the underlying OS.
 
@@ -21,9 +21,9 @@ The source code for drozer is distributed in a number of Github projects:
 
 * *"drozer":https://github.com/mwrlabs/drozer*: contains the Console and Server;
 * *"drozer-agent":https://github.com/mwrlabs/drozer-agent*: contains the Android Agent; and
-* *"mercury-common":https://github.com/mwrlabs/mercury-common*: contains components that are shared between the Agent and Console.
+* *"drozer-common":https://github.com/mwrlabs/mercury-common*: contains components that are shared between the Agent and Console.
 
-The *mercury-common* module is included in the other repositories as a "Git Submodule":http://git-scm.com/book/en/Git-Tools-Submodules. After cloning for the first time, you will need to run the following command to fetch the additional source:
+The *drozer-common* module is included in the other repositories as a "Git Submodule":http://git-scm.com/book/en/Git-Tools-Submodules. After cloning for the first time, you will need to run the following command to fetch the additional source:
 
 ```bash
 git submodule init && git submodule update
