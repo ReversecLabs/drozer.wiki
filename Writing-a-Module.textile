@@ -1,13 +1,13 @@
-A Mercury module is a small piece of Python code, that interacts with the running Android platform through the Agent.
+A drozer module is a small piece of Python code, that interacts with the running Android platform through the Agent.
 
 
 h2. Module Structure
 
-A Mercury module is a Python class, than inherits from @mwr.droidhg.modules.Module@. They are stored within a module repository (@<mercury>/mwr/droidhg/modules@ by default).
+A drozer module is a Python class, than inherits from @drozer.modules.Module@. They are stored within a module repository (@<drozer python path>/drozer/modules@ by default).
 
 h3. Metadata
 
-Mercury expects an amount of metadata to be configured for each module. This helps the system to organise the modules, and generate consistent help and usage information.
+drozer expects an amount of metadata to be configured for each module. This helps the system to organise the modules, and generate consistent help and usage information.
 
 A module must define:
 
@@ -23,15 +23,15 @@ See the example module for how this metadata is provided.
 
 h3. Executor
 
-A module must define a single method @execute()@, which is invoked by Mercury when the module is run. This method should perform some action against the Android platform, and write its results to screen.
+A module must define a single method @execute()@, which is invoked by drozer when the module is run. This method should perform some action against the Android platform, and write its results to screen.
 
-Mercury modules are stateless. They are instantiated shortly before the @execute()@ method is invoked, and disposed shortly thereafter.
+drozer modules are stateless: they are instantiated shortly before the @execute()@ method is invoked, and disposed shortly thereafter.
 
 h3. Output Streams
 
-A Mercury module should never use the @print@ keyword, provided by Python. This bypasses the post-processing performed on data being shown on screen, such as applying colours and saving output to file.
+A drozer module should never use the @print@ keyword, provided by Python. This bypasses the post-processing performed on data being shown on screen, such as applying colours and saving output to file.
 
-Mercury modules should write all display data to either @self.stdout@ or @self.stderr@, by invoking the @write()@ method.
+drozer modules should write all display data to either @self.stdout@ or @self.stderr@, by invoking the @write()@ method.
 
 
 h2. An Example Module
@@ -39,7 +39,7 @@ h2. An Example Module
 As an example, we declare a module @ex.random.getinteger@, which utilises a pseudo-random number generator on the Android device to generate random integers.
 
 ```python
-from mwr.droidhg.modules import Module
+from drozer.modules import Module
 
 class GetInteger(Module):
 
@@ -48,7 +48,7 @@ class GetInteger(Module):
     examples = ""
     author = "Joe Bloggs (@jbloggs)"
     date = "2012-12-21"
-    license = "MWR Code License"
+    license = "BSD (3-clause)"
     path = ["ex", "random"]
 
     def execute(self, arguments):
@@ -60,13 +60,13 @@ class GetInteger(Module):
 
 h2. Module Repositories
 
-Mercury loads modules from a series of repositories, by default @<mercury>/mwr/droidhg/modules@.
+drozer loads modules from a series of repositories, by default @<drozer python path>/drozer/modules@.
 
-It is recommended that you do not add modules to the default repository, unless you are staging it to make a pull request, because this makes it difficult to upgrade to a newer version of Mercury.
+It is recommended that you do not add modules to the default repository, unless you are staging it to make a pull request, because this makes it difficult to upgrade to a newer version of drozer.
 
 You should, instead, create your own module repository for development and your own plugins. A module repository is a Python package (a folder containing an @__init__.py@ file), in which you can use a structure of subpackages to organise your modules.
 
-You may create your module repository anywhere on your system. Then add the path to the DROIDHG_MODULE_PATH environment variable, which may contain a comma-separated list of repositories.
+You may create your module repository anywhere on your system. Then enable the repository in drozer, by running `module repository enable /path/to/your/repository`. You may enable any number of module repositories.
 
 
 h2. Modules API
