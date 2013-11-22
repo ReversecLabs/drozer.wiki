@@ -3,7 +3,7 @@ If you want to write drozer modules, you may want the latest code. We work on th
 Preparation
 ---
 
-If you want to run drozer from Github, there are a few things that you will have to set up first. In addition to the normal requirements for Mercury, you will need to install:
+If you want to run drozer from Github, there are a few things that you will have to set up first. In addition to the normal requirements for drozer, you will need to install:
 
 * GNU Make;
 * the Android SDK (available [here](http://developer.android.com/sdk/index.html)); and
@@ -11,8 +11,8 @@ If you want to run drozer from Github, there are a few things that you will have
 
 You should also set the following environment variables:
 
-* add to your PATH `/path/to/mercury/bin`
-* add to your PYTHONPATH `/path/to/mercury/src` and `/path/to/mercury/test`
+* add to your PATH `/path/to/drozer/bin`
+* add to your PYTHONPATH `/path/to/drozer/src` and `/path/to/drozer/test`
 * set SDK to `/path/to/android-sdk-linux/platforms/android-16/android.jar`
 
 You will also need `javac` (for Java 6) and `dx` available on your path. `dx` can be found under platform-tools/ in the Android SDK.
@@ -39,7 +39,7 @@ cd drozer && git submodule init && git submodule update
 
 ### drozer Agent
 
-To build the Mercury Agent from source you need a few repositories:
+To build the drozer Agent from source you need a few repositories:
 
 ```bash
 git clone https://github.com/mwrlabs/drozer-agent
@@ -59,7 +59,7 @@ ant debug
 Starting drozer
 ---
 
-Once you have set up your environment, you should be able to start Mercury using the normal command:
+Once you have set up your environment, you should be able to start drozer using the normal command:
 
     drozer console connect
 
