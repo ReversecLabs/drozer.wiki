@@ -46,6 +46,14 @@ apt-get install ia32-libs
 ```
 
 
+### Command suggestions are being prefixed with ```^[[?1034h```
+This is caused by a some peculiar interactions between Fedora and Python's readline module. A workaround is to run:
+
+```export term=vt100```
+
+inside bash, before attempting bash auto-completion. 
+
+
 # Installation
 
 ### My anti-virus detects and removes part of drozer.
