@@ -16,10 +16,10 @@ h2. drozer Developers
 
 drozer is designed to allow new functionality to be added through stand-alone modules. If you want to build new checks, exploits or tools you should start with a module. If what you want to do is simply not possible through the module interface, you may need to extend the core.
 
-The source code for drozer is distributed in a number of Github projects:
-
+The source code for drozer is distributed in a number of GitHub projects. Projects that you would encounter when developing for the assessment side of drozer are the following:
 * *"drozer":https://github.com/mwrlabs/drozer*: contains the Console and Server;
-* *"drozer-agent":https://github.com/mwrlabs/drozer-agent*: contains the Android Agent; and
+* *"drozer-agent":https://github.com/mwrlabs/drozer-agent*: contains the Android Agent
+* *"drozer-modules":https://github.com/mwrlabs/drozer-modules*: the central drozer module repository where new modules can be added and made accessible to all other users
 * *"drozer-common":https://github.com/mwrlabs/mercury-common*: contains components that are shared between the Agent and Console.
 
 The *drozer-common* module is included in the other repositories as a "Git Submodule":http://git-scm.com/book/en/Git-Tools-Submodules. After cloning for the first time, you will need to run the following command to fetch the additional source:
@@ -27,6 +27,15 @@ The *drozer-common* module is included in the other repositories as a "Git Submo
 ```bash
 git submodule init && git submodule update
 ```
+
+
+Projects that include the exploitation functionality within drozer are the following:
+* *"Rogue agent":https://github.com/mwrlabs/rogue-agent*: this is the malicious version of the drozer agent that can be installed on devices for use as a Remote Administration Tool (RAT)
+* *"jar-agent":https://github.com/mwrlabs/jar-agent*: contains the drozer rogue agent in a JAR format
+* *"Weasel":*:https://github.com/mwrlabs/weasel: contains MWR's multi-purpose payload that can be used to load rogue agents from within an exploit
+
+There are a number of other related supporting library projects that can be found in the "MWRLabs GitHub":https://github.com/mwrlabs
+
 
 You'll probably want to read:
 
