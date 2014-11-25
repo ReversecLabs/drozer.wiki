@@ -1,10 +1,10 @@
-The ClassLoader Mixin allows you to write snippets of Java code to be run in the context of the Mercury [[Agent]]. This allows you to write parts of your module avoiding the overhead of using the reflection interface.
+The ClassLoader Mixin allows you to write snippets of Java code to be run in the context of the drozer [[Agent]]. This allows you to write parts of your module avoiding the overhead of using the reflection interface.
 
 h2. Writing a Java Snippet
 
 h3. Compiling for Android
 
-We use a Makefile to compile Java sources into APK files for Mercury:
+We use a Makefile to compile Java sources into APK files for drozer:
 
 ```
 NATIVES = $(shell find . -name Android.mk)
@@ -49,9 +49,9 @@ and also that the following environment variables are set:
 Then, simply run @make apks@ in the root of your working module repository.
 
 
-h2. Using the Snippet in Mercury
+h2. Using the Snippet in drozer
 
-Mercury automatically manages versions of your Java Snippet. It guarantees to use the latest APK file available, uploading it to the Agent at runtime if necessary.
+drozer automatically manages versions of your Java Snippet. It guarantees to use the latest APK file available, uploading it to the Agent at runtime if necessary.
 
 To use the class loader, you must include the mixin in your module:
 
@@ -77,4 +77,4 @@ If successful, you will now have a @Class<?>@ object reference in @MyClass@ that
         my_object = self.new(MyClass)
 ```
 
-By default, Mercury searches for APK files in the root of its internal module repository (so _common/ZipUtil.apk_ will guarantee to give you the Zip-archive utility in all modules). By specifying @relative_to=__file__@, you instruct Mercury to treat the APK path relative to the current Python module.
+By default, drozer searches for APK files in the root of its internal module repository (so _common/ZipUtil.apk_ will guarantee to give you the Zip-archive utility in all modules). By specifying @relative_to=__file__@, you instruct drozer to treat the APK path relative to the current Python module.

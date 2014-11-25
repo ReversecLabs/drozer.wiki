@@ -1,11 +1,11 @@
-The Mercury system consists of 2 components, the [[Console]] and the [[Agent]], with an optional Server between them. The communication between these components takes place over a TCP connection, currently unencrypted.
+The drozer system consists of 2 components, the [[Console]] and the [[Agent]], with an optional Server between them. The communication between these components takes place over a TCP connection, currently unencrypted.
 
 These components interact with each other using a binary protocol, built using the Google "Protocol Buffers":http://code.google.com/p/protobuf/ library.
 
 
 h2. Protocol Buffers
 
-The Mercury protobuf definition is maintained in the @mercury-common@ repository.
+The drozer protobuf definition is maintained in the @drozer-common@ repository.
 
 It defines a single format to be transferred on the wire of @Message@, which can be specialised into one of four message types:
 
@@ -18,7 +18,7 @@ Are used in an active session to send commands to interact with reflected object
 ** ReflectionRequest
 ** ReflectionResponse
 
-Every message has an @id@ field, which used to match responses to requests. All reflection messages, and some system messages, also have a @session_id@ which represents the Mercury session to which the message belongs.
+Every message has an @id@ field, which used to match responses to requests. All reflection messages, and some system messages, also have a @session_id@ which represents the drozer session to which the message belongs.
 
 
 h2. Framing
@@ -39,6 +39,6 @@ The current protocol version number is 2. For compatibility purposes, some proto
 * Version 1
 To avoid confusion with the original, XML-based protocol in documentation.
 * Version 60
-To avoid problems if the Mercury v1 client connected to a newer Agent and started sending XML.
+To avoid problems if the drozer v1 client connected to a newer Agent and started sending XML.
 
 This header, theoretically, allows a max packet size of 4GiB. In practice this would cause a DoS condition on the Android device. A future version update may introduce a hard limit on the frame size.

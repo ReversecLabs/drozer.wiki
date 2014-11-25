@@ -8,7 +8,7 @@ intent.setAction("android.intent.action.VIEW")
 self.getContext().startActivity(intent)
 ```
 
-However, Mercury provides a simple API to reduce the amount of code required:
+However, drozer provides a simple API to reduce the amount of code required:
 
 ```python
 from mwr.droidhg import android
@@ -18,7 +18,7 @@ intent = android.Intent(action="android.intent.action.VIEW")
 self.getContext().startActivity(intent.buildIn(self))
 ```
 
-The benefit of using Mercury's API is that it provides helpful short-cuts for adding flags and extras to the intent.
+The benefit of using drozer's API is that it provides helpful short-cuts for adding flags and extras to the intent.
 
 ### Setting the Component
 
@@ -30,26 +30,26 @@ intent = android.Intent(component=("com.android.browser", "com.android.browser.B
 
 ### Adding Flags
 
-Mercury accepts a list of flags, either as hexadecimal strings, or as constant names as defined in the Android SDK:
+drozer accepts a list of flags, either as hexadecimal strings, or as constant names as defined in the Android SDK:
 
 ```python
 intent.flags.append("0x10000000")
 intent.flags.append("ACTIVITY_NEW_TASK")
 ```
 
-Mercury will combine all specified flags, and pass a single hexadecimal string.
+drozer will combine all specified flags, and pass a single hexadecimal string.
 
 ### Passing Extras
 
 Intents can carry messages or commands inside of them in the form of extras. Applications may want to pass additional information inside of the intents they send to one another, possibly containing the data to perform a task on, or any other user-defined task to initiate from the received data.
 
-As with flags, Mercury can pass many extras in an Intent:
+As with flags, drozer can pass many extras in an Intent:
 
 ```python
 intent.extras.append(("string", "mykey", "myvalue"))
 ```
 
-Extras of different types can be passed by setting the first argument (type). Mercury supports:  boolean, byte, char, double, float, integer, short, string.
+Extras of different types can be passed by setting the first argument (type). drozer supports:  boolean, byte, char, double, float, integer, short, string.
 
 In all instances, the value should be specified as a string, containing a suitable value that will be cast to the correct type:
 

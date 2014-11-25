@@ -30,17 +30,17 @@ def execute(self, arguments):
         libraries = Native.libraries(package.applicationInfo)
 ```
 
-The current version of Mercury offers a Makefile with an @apks@ target that will build all Java sources into Android packages. A future version will automatically perform this conversion for you at runtime.
+The current version of drozer offers a Makefile with an @apks@ target that will build all Java sources into Android packages. A future version will automatically perform this conversion for you at runtime.
 
-Mercury will cache the apk file on the agent, for performance reasons, but automatically push an updated version should it be available.
+drozer will cache the apk file on the agent, for performance reasons, but automatically push an updated version should it be available.
 
 h2. Colouring Output
 
 *Problem*: It is hard to identify important information in a monochrome command-line interface.
-*Solution*: Mercury allows colours to be applied to output.
+*Solution*: drozer allows colours to be applied to output.
 *Drawback*: Does not work on Windows.
 
-Mercury supports the use of simple tags to indicate where colour should be applied to the output:
+drozer supports the use of simple tags to indicate where colour should be applied to the output:
 
 ```python
 def execute(self, arguments):
@@ -48,17 +48,17 @@ def execute(self, arguments):
     self.stdout.write("This is [color green]green[/color]!")
 ```
 
-Mercury supports the colours: blue; green; purple; red; and yellow.
+drozer supports the colours: blue; green; purple; red; and yellow.
 
 h2. Command-line Arguments
 
 *Problem*: A useful module will need to accept user input.
-*Solution*: Mercury allows command-line arguments to be defined for a module.
+*Solution*: drozer allows command-line arguments to be defined for a module.
 *Example*: All built-in modules.
 
-Mercury provides each module with an instance of @argparse@ that it can use to provide command-line options for the user.
+drozer provides each module with an instance of @argparse@ that it can use to provide command-line options for the user.
 
-Mercury will initialise the @argparse@ object, and pass it to the @add_arguments()@ method on a module so the prepare it. Mercury then uses the parser to read user input from the command-line, and passes the resultant dictionary to the @execute()@ method.
+drozer will initialise the @argparse@ object, and pass it to the @add_arguments()@ method on a module so the prepare it. drozer then uses the parser to read user input from the command-line, and passes the resultant dictionary to the @execute()@ method.
 
 ```python
 def add_arguments(self, parser):
@@ -71,10 +71,10 @@ def execute(self, arguments):
 h2. Exploit and Scanner
 
 *Problem*: A single platform may have many vulnerabilities. It would be nice to be able to demonstrate each individually, but also scan to test for their presence across the entire collection.
-*Solution*: Mercury allows a special module to be indicated as a @Vulnerability@ test case, so a @VulnerabilityScanner@ can test a group of modules at once.
+*Solution*: drozer allows a special module to be indicated as a @Vulnerability@ test case, so a @VulnerabilityScanner@ can test a group of modules at once.
 *Example*: @exploit.pilfer.oem.samsung.*@ and @scanner.oem.samsung@
 
-A Mercury @Vulnerability@ is a special type of module that does not define an @execute@ method. It defines two methods - one to test for the presence of the vulnerability, and one to exploit it.
+A drozer @Vulnerability@ is a special type of module that does not define an @execute@ method. It defines two methods - one to test for the presence of the vulnerability, and one to exploit it.
 
 ```python
 class MyVulnerability(Module, common.Vulnerability):
@@ -106,7 +106,7 @@ class MyScanner(Module, common.VulnerabilityScanner):
 
 h2. Tab Autocompletion
 
-Mercury offers tab autocompletion for commands and module names, using the "readline library":http://www.gnu.org/software/readline/. Modules are able to provide their own suggestions for tab autocompletion, by overriding the @complete()@ method:
+drozer offers tab autocompletion for commands and module names, using the "readline library":http://www.gnu.org/software/readline/. Modules are able to provide their own suggestions for tab autocompletion, by overriding the @complete()@ method:
 
 ```python
 class MyModule(Module):
@@ -115,7 +115,7 @@ class MyModule(Module):
         return ['array', 'of', 'suggestions']
 ```
 
-This method will be invoked automatically by Mercury, passing in:
+This method will be invoked automatically by drozer, passing in:
 
 * @text@: the string for which completion has been requested;
 * @line@: the entire commandline arguments entered so far;

@@ -2,10 +2,10 @@
   <thead>
     <tr>
       <td>&nbsp;</td>
-      <th scope="colgroup" colspan="5" align="center">Mercury Agent Version</td>
+      <th scope="colgroup" colspan="5" align="center">drozer Agent Version</td>
     </tr>
     <tr>
-      <th scope="col" align="right">Mercury Console Version</th>
+      <th scope="col" align="right">drozer Console Version</th>
       <th scope="col">1.0.0</th>
       <th scope="col">1.1.0</th>
       <th scope="col">2.0.0</th>
@@ -60,6 +60,6 @@
 ### Notes
 
 <ol style="font-size: smallest">
-  <li>Partial Support: this configuration will not support the SSL or password protection features introduced in Mercury v2.1.0.</li>
+  <li>Partial Support: this configuration will not support the SSL or password protection features introduced in drozer v2.1.0.</li>
   <li>Partial Support: this configuration will not support the verification of additional libraries uploaded to the Agent during your session.</li>
 </ol>

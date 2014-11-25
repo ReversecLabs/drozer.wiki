@@ -1,4 +1,4 @@
-The Mercury [[Agent]] is an Android application, and is implemented in Java using the "Android SDK":http://developer.android.com/sdk/index.html. The [[Agent]] requires Android API level 7, so is compatible with Android v2.1+.
+The drozer [[Agent]] is an Android application, and is implemented in Java using the "Android SDK":http://developer.android.com/sdk/index.html. The [[Agent]] requires Android API level 7, so is compatible with Android v2.1+.
 
 
 h2. Connecting a Console
@@ -20,9 +20,9 @@ The [[Console]] opens a socket, to port 31415 by default, and passes this to a [
 
 h2. Connections
 
-A [[Connection]] is a Java thread that implements the [[Mercury Protocol]] on top of some [[Transport]].
+A [[Connection]] is a Java thread that implements the [[drozer Protocol]] on top of some [[Transport]].
 
-The [[Transport]] provides a general interface to send and receive [[Frame]] objects, as documented in the [[protocol|Mercury Protocol]].
+The [[Transport]] provides a general interface to send and receive [[Frame]] objects, as documented in the [[protocol|drozer Protocol]].
 
 The [[Connection]] receives messages from the [[Transport]] and passes them to a [[SystemMessageHandler]], if they are a @SYSTEM_REQUEST@, or the appropriate [[Session]] if they are a @REFLECTION_REQUEST@.
 
@@ -40,22 +40,22 @@ The [[Session]] also provides an [[ObjectStore]], which the [[Reflector]] can us
 
 h2. Reflection
 
-Mercury exposes the underlying Dalvik VM to the [[Console]] by using [[Reflection]]. The [[Console]] can instantiate arbitrary Java classes, and interact with their properties and methods. This allows a module writer to write Java code in their module, using Python syntax.
+drozer exposes the underlying Dalvik VM to the [[Console]] by using [[Reflection]]. The [[Console]] can instantiate arbitrary Java classes, and interact with their properties and methods. This allows a module writer to write Java code in their module, using Python syntax.
 
 
-h2. Building the Mercury Agent
+h2. Building the drozer Agent
 
-The Mercury Agent can be compiled with Eclipse IDE, or using ant.
+The drozer Agent can be compiled with Eclipse IDE, or using ant.
 
 h3. Using Eclipse IDE
 
-The Mercury [[Agent]] includes an "Eclipse IDE":http://www.eclipse.org/ project.
+The drozer [[Agent]] includes an "Eclipse IDE":http://www.eclipse.org/ project.
 
 The build with Eclipse, you will need the "Eclipse ADT plugin":http://developer.android.com/sdk/index.html, and the Google protocol buffer compiler (@protoc@) in your path.
 
 h3. Without an IDE
 
-The Mercury [[Agent]] includes a @build.xml@ file, which can be read by @ant@.
+The drozer [[Agent]] includes a @build.xml@ file, which can be read by @ant@.
 
 To use @ant@, ensure that @android@, @ant@ and the Google protocol buffer compiler (@protoc@) are in your path. Then run:
 

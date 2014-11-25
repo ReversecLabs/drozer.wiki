@@ -1,4 +1,4 @@
-Mercury provides a number of Mixins that provide easy APIs to access commonly used functionality. These are available in the @mwr.droidhg.modules.common@ package:
+drozer provides a number of Mixins that provide easy APIs to access commonly used functionality. These are available in the @mwr.droidhg.modules.common@ package:
 
 * [[Assets|Assets Mixin]]
 * [[BusyBox|BusyBox Mixin]]
