@@ -36,11 +36,9 @@ Projects that include the exploitation functionality within drozer are the follo
 
 There are a number of other related supporting library projects that can be found in the "MWRLabs GitHub":https://github.com/mwrlabs
 
-
-You'll probably want to read:
-
-* [[Running on the Edge]]
+If you are interested in writing a module, the most important pages to read would be:
 * [[Writing a Module]]
+* [[Running on the Edge]] - this may not be necessary unless you want to make core changes to drozer or its agent
 
 We also suggest getting a better understanding of how drozer works. These guides explain how the drozer system is architected, and how it works together:
 
@@ -55,5 +53,5 @@ Before you contribute, please read:
 * [[Contributing to drozer]]
 
 If you have any questions, you can:
-
+* Open an issue - this is the preferred method of communication
 * Find us on "Twitter":http://twitter.com/mwrdrozer
