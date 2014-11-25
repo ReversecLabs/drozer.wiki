@@ -34,7 +34,7 @@ Projects that include the exploitation functionality within drozer are the follo
 * *"JAR agent":https://github.com/mwrlabs/jar-agent*: contains the drozer rogue agent in a JAR format
 * *"Weasel":https://github.com/mwrlabs/weasel*: contains MWR's multi-purpose payload that can be used to load rogue agents from within an exploit
 
-There are a number of other related supporting library projects that can be found in the "MWRLabs GitHub":https://github.com/mwrlabs
+There are a number of other related supporting library projects that can be found in the "MWR Labs GitHub":https://github.com/mwrlabs
 
 If you are interested in writing a module, the most important pages to read would be:
 * [[Writing a Module]]
