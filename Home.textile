@@ -10,7 +10,7 @@ drozer is open source software, maintained by MWR InfoSecurity, and can be downl
 
 This wiki site is home to the Developers' Documentation, for those who wish to write drozer modules or extend the drozer core. User documentation for drozer is available at on the "MWR Labs":http://labs.mwrinfosecurity.com/tools/drozer/documentation/ website and in the [[FAQ]].
 
-It is highly recommended that the latest version of the drozer Agent is used when using the latest version of drozer.
+It is highly recommended that the latest version of the drozer Agent is used when developing new modules or making changes to the core code.
 
 h2. drozer Developers
 
