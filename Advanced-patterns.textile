@@ -125,7 +125,7 @@ This method will be invoked automatically by drozer, passing in:
 For instance, the following example provides filename completion for a module:
 
 ```python
-from mwr.droidhg.modules import common, Module
+from drozer.modules import common, Module
 
 class MyModule(Module)
 

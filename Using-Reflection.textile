@@ -64,7 +64,7 @@ An array will be encapsulated as a @ReflectedArray@. This mirrors the interface 
 
 h3. Handling Exceptions
 
-If the executed Java throws an exception, it will be propogated back into your module as a @ReflectionException@ (from the package @mwr.droidhg.reflection@).
+If the executed Java throws an exception, it will be propogated back into your module as a @ReflectionException@ (from the package @pydiesel.reflection.reflection@).
 
 If uncaught, the drozer runtime will intercept this exception, print it to screen and terminate your module's execution.
 

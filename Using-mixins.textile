@@ -1,4 +1,4 @@
-drozer provides a number of Mixins that provide easy APIs to access commonly used functionality. These are available in the @mwr.droidhg.modules.common@ package:
+drozer provides a number of Mixins that provide easy APIs to access commonly used functionality. These are available in the @drozer.modules.common@ package:
 
 * [[Assets|Assets Mixin]]
 * [[BusyBox|BusyBox Mixin]]
@@ -17,7 +17,7 @@ drozer provides a number of Mixins that provide easy APIs to access commonly use
 To use a mixin, your module class must extend it using Python's multiple inheritance:
 
 ```python
-from mwr.droidhg.modules import common, Module
+from drozer.modules import common, Module
 
 class GetInteger(Module, common.ClassLoader, common.PackageManager):
     pass
