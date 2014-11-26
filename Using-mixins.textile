@@ -19,6 +19,6 @@ To use a mixin, your module class must extend it using Python's multiple inherit
 ```python
 from drozer.modules import common, Module
 
-class GetInteger(Module, common.ClassLoader, common.PackageManager):
+def GetInteger(Module, common.ClassLoader, common.PackageManager):
     pass
 ```
