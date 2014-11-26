@@ -70,6 +70,6 @@ If uncaught, the drozer runtime will intercept this exception, print it to scree
 
 When developing a module, it helps to pass the @--debug@ option to the console as you launch it, this will give you a full stack trace detailing where the exception was triggered.
 
-h4. Loading an entire Java Class from file
+h3. Loading an entire Java Class from file
 
 See the "Classloader mixin":https://github.com/mwrlabs/drozer/wiki/Classloader-mixin
