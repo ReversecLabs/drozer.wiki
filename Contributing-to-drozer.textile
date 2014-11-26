@@ -4,7 +4,6 @@ Please *Fork* our *develop* branch (that's where all the cool new features live)
 
 A few tips for getting your changes accepted:
 
-* All contributors must read an accept the Contributors' License Agreement, which can be downloaded from http://mwr.to/cla.
 * There should be a 1:1 correlation between bug fixes/features/modules and pull requests. This reduces the amount of code we have to review, and speeds up the rate at which we can merge requests.
 * Your pull request should be broken down into logical commits, in which every change has a common purpose. This should have a descriptive commit message explaining the nature of the change, and why it was necessary.
 * If your pull request addresses an open issue, that issue should be referenced in each commit. For instance "Starting to work on feature xyz. #192". The final commit should indicate that it closes the issue: "Implemented feature xyz. Closes #1".
